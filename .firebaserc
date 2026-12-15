@@ -1,0 +1,6 @@
+{
+  "projects": {
+    "default": "demo-autointernship",
+    "dev": "my-autointernship"
+  }
+}

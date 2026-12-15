@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Autointernship</title>
+  <meta name="description" content="Tu catálogo privado de prácticas y primeras oportunidades.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/favicon.svg">
+  <script>
+    // Applied before first paint so the page never flashes the wrong theme. Dark is the default; a
+    // stored choice, light included, always wins. Storage may be blocked: then the default holds.
+    document.documentElement.dataset.theme = 'dark';
+    try { var t = new URLSearchParams(location.search).get('theme') || localStorage.getItem('ai:theme'); if (t === 'dark' || t === 'light' || t === 'auto') document.documentElement.dataset.theme = t; } catch (e) { /* no storage */ }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Saltar al contenido</a>
+  <div id="app"><main id="main" class="boot"><p>Cargando Autointernship</p></main></div>
+  <div id="toasts" class="toasts" role="status" aria-live="polite"></div>
+  <noscript><p class="noscript">Autointernship necesita JavaScript para mostrar tus ofertas.</p></noscript>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

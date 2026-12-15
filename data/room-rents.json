@@ -1,0 +1,34 @@
+{
+  "_contract": "Median monthly rent of a furnished room, EUR, per city, read from the source's own text. Never estimated: a city without a figure is absent and its housing verdict stays UNKNOWN. Country medians are used only for a city of that country with no city figure, and say so.",
+  "source_url": "https://housinganywhere.com/rent-index-by-city",
+  "source_edition": "HousingAnywhere International Rent Index by City, Q3 2026",
+  "accessed": "2026-11-16",
+  "cities": [
+    { "city": "Dusseldorf", "country": "Germany", "room_eur_month": 699, "source_url": "https://housinganywhere.com/rent-index-by-city", "source_date": "2026-11-16" },
+    { "city": "Düsseldorf", "country": "Germany", "room_eur_month": 699, "source_url": "https://housinganywhere.com/rent-index-by-city", "source_date": "2026-11-16" },
+    { "city": "Stuttgart", "country": "Germany", "room_eur_month": 540, "source_url": "https://housinganywhere.com/rent-index-by-city", "source_date": "2026-11-16" },
+    { "city": "Hamburg", "country": "Germany", "room_eur_month": 850, "source_url": "https://housinganywhere.com/rent-index-by-city", "source_date": "2026-11-16" },
+    { "city": "Cologne", "country": "Germany", "room_eur_month": 790, "source_url": "https://housinganywhere.com/rent-index-by-city", "source_date": "2026-11-16" },
+    { "city": "Koln", "country": "Germany", "room_eur_month": 790, "source_url": "https://housinganywhere.com/rent-index-by-city", "source_date": "2026-11-16" },
+    { "city": "Valencia", "country": "Spain", "room_eur_month": 450, "source_url": "https://housinganywhere.com/rent-index-by-city", "source_date": "2026-11-16" },
+    { "city": "Madrid", "country": "Spain", "room_eur_month": 660, "source_url": "https://housinganywhere.com/rent-index-by-city", "source_date": "2026-11-16" },
+    { "city": "Amsterdam", "country": "Netherlands", "room_eur_month": 1000, "source_url": "https://housinganywhere.com/rent-index-by-city", "source_date": "2026-11-16" },
+    { "city": "Rotterdam", "country": "Netherlands", "room_eur_month": 884, "source_url": "https://housinganywhere.com/rent-index-by-city", "source_date": "2026-11-16" },
+    { "city": "Milan", "country": "Italy", "room_eur_month": 650, "source_url": "https://housinganywhere.com/rent-index-by-city", "source_date": "2026-11-16" },
+    { "city": "Milano", "country": "Italy", "room_eur_month": 650, "source_url": "https://housinganywhere.com/rent-index-by-city", "source_date": "2026-11-16" },
+    { "city": "Bologna", "country": "Italy", "room_eur_month": 670, "source_url": "https://housinganywhere.com/rent-index-by-city", "source_date": "2026-11-16" },
+    { "city": "Florence", "country": "Italy", "room_eur_month": 600, "source_url": "https://housinganywhere.com/rent-index-by-city", "source_date": "2026-11-16" },
+    { "city": "Brussels", "country": "Belgium", "room_eur_month": 650, "source_url": "https://housinganywhere.com/rent-index-by-city", "source_date": "2026-11-16" },
+    { "city": "Bruxelles", "country": "Belgium", "room_eur_month": 650, "source_url": "https://housinganywhere.com/rent-index-by-city", "source_date": "2026-11-16" },
+    { "city": "Vienna", "country": "Austria", "room_eur_month": 619, "source_url": "https://housinganywhere.com/rent-index-by-city", "source_date": "2026-11-16" },
+    { "city": "Wien", "country": "Austria", "room_eur_month": 619, "source_url": "https://housinganywhere.com/rent-index-by-city", "source_date": "2026-11-16" },
+    { "city": "Lisbon", "country": "Portugal", "room_eur_month": 560, "source_url": "https://housinganywhere.com/rent-index-by-city", "source_date": "2026-11-16" },
+    { "city": "Lisboa", "country": "Portugal", "room_eur_month": 560, "source_url": "https://housinganywhere.com/rent-index-by-city", "source_date": "2026-11-16" }
+  ],
+  "country_medians": [
+    { "country": "Germany", "aliases": ["germany", "deutschland", "berlin", "munich", "munchen", "frankfurt"], "room_eur_month": 690 },
+    { "country": "Spain", "aliases": ["spain", "espana", "barcelona", "sevilla", "seville", "malaga", "bilbao"], "room_eur_month": 635 },
+    { "country": "Italy", "aliases": ["italy", "italia", "rome", "roma", "turin", "torino"], "room_eur_month": 610 },
+    { "country": "Netherlands", "aliases": ["netherlands", "nederland", "the hague", "den haag", "utrecht", "eindhoven"], "room_eur_month": 900 }
+  ]
+}

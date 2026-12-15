@@ -1,0 +1,88 @@
+{
+  "_contract": "Career sites admitted as night sources: consulting firms and similar companies. Each board answered its own public endpoint and robots.txt allows the path.",
+  "verifiedOn": "2026-11-16",
+  "admit": [
+    {
+      "ats": "workday",
+      "board": "accenture.wd103.AccentureCareers",
+      "company": "Accenture",
+      "measured": "POST search 'intern Spain': total 416",
+      "robots": "Allow: /AccentureCareers/; Disallow only /refreshFacet/"
+    },
+    {
+      "ats": "workday",
+      "board": "pwc.wd3.Global_Campus_Careers",
+      "company": "PwC",
+      "measured": "answered; campus site",
+      "robots": "workday host, /refreshFacet/ only disallowed"
+    },
+    {
+      "ats": "workday",
+      "board": "pwc.wd3.Global_Experienced_Careers",
+      "company": "PwC",
+      "measured": "POST search 'intern Spain': total 9",
+      "robots": "workday host, /refreshFacet/ only disallowed"
+    },
+    {
+      "ats": "workday",
+      "board": "santander.wd3.SantanderCareers",
+      "company": "Banco Santander",
+      "measured": "POST search 'intern Spain': total 48",
+      "robots": "Allow: /SantanderCareers/; Disallow /UKSantanderCareers/, /refreshFacet/"
+    },
+    {
+      "ats": "workday",
+      "board": "bbva.wd3.BBVA",
+      "company": "BBVA",
+      "measured": "POST search 'intern Spain': total 12",
+      "robots": "workday host, /refreshFacet/ only disallowed"
+    },
+    {
+      "ats": "workday",
+      "board": "jll.wd1.jllcareers",
+      "company": "JLL",
+      "measured": "POST search 'intern Spain': total 17",
+      "robots": "workday host, /refreshFacet/ only disallowed"
+    },
+    {
+      "ats": "greenhouse",
+      "board": "adyen",
+      "company": "Adyen",
+      "measured": "243 jobs",
+      "robots": "boards-api.greenhouse.io disallows only /embed/"
+    },
+    {
+      "ats": "greenhouse",
+      "board": "n26",
+      "company": "N26",
+      "measured": "32 jobs",
+      "robots": "boards-api.greenhouse.io disallows only /embed/"
+    }
+  ],
+  "notAdmitted": [
+    {
+      "company": "EY",
+      "reason": "careers.ey.com is SAP SuccessFactors; its job feed lives under /services/, which its robots.txt disallows (read 16/11/2026). Terms win over a reachable endpoint."
+    },
+    {
+      "company": "Deloitte Spain",
+      "reason": "No public machine-readable listing for Spain found: jobs.deloitte.es does not resolve, and the Avature feed of apply.deloitte.com lists US roles and ignores the Spain filter (read 16/11/2026)."
+    },
+    {
+      "company": "KPMG Spain",
+      "reason": "No public machine-readable listing found on kpmg.com/es (careers pages without an ATS endpoint; read 16/11/2026)."
+    },
+    {
+      "company": "Capgemini, Telefónica, CBRE",
+      "reason": "Their guessed Workday tenants answered 422: the real tenant and site are unknown (16/11/2026)."
+    },
+    {
+      "company": "Trade Republic",
+      "reason": "Greenhouse board answered with 0 jobs (16/11/2026)."
+    },
+    {
+      "company": "InfoJobs",
+      "reason": "Official API needs a developer application registered with an InfoJobs account: the user's action (human queue)."
+    }
+  ]
+}

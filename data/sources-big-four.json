@@ -1,0 +1,27 @@
+{
+  "_contract": "The own career sites of Deloitte Spain, EY (Spain) and KPMG Spain, all SAP SuccessFactors, read by their sitemap and search pages.",
+  "verifiedOn": "2026-12-09",
+  "admit": [
+    {
+      "ats": "successfactors",
+      "board": "empleo.es.deloitte.com",
+      "company": "Deloitte",
+      "measured": "search pages 200: 321 offers in Spain read, 35 entry posts (Glow Up), 4 pass the user's filter (Glow Up Enterprise Technology Valencia, Beca Tecnologia, Practicas ServiceNow, DLegal Tech)",
+      "robots": "empleo.es.deloitte.com robots.txt allows /search/ and /job/; disallows /services/, /applybutton/ and others; no crawl-delay"
+    },
+    {
+      "ats": "successfactors",
+      "board": "careers.ey.com",
+      "company": "EY",
+      "measured": "search pages 200 with locationsearch=Spain: 201 offers read, 26 entry posts, 4 pass the user's filter (Practicas EY GDS Spain Tecnologia Data y Ciberseguridad, Technology Consulting Bilbao and Zaragoza)",
+      "robots": "careers.ey.com robots.txt allows /ey/search/ and /ey/job/; disallows /services/, /applybutton/ and others; no crawl-delay"
+    },
+    {
+      "ats": "successfactors",
+      "board": "carreras.kpmg.es",
+      "company": "KPMG",
+      "measured": "search pages 200: 185 offers read, 45 entry posts, 19 pass the user's filter (Tech Program: Ciberseguridad, SAP, Microsoft, Forensic Engineering, I+D+I)",
+      "robots": "carreras.kpmg.es robots.txt allows /search/ and /job/; disallows /services/, /applybutton/ and others; no crawl-delay"
+    }
+  ]
+}

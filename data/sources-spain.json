@@ -1,0 +1,198 @@
+{
+  "_contract": "Sources considered for Spain. 'admit' is the input of scripts/admit-sources.mjs; 'ledger' is one row per source considered, with what its terms or robots.txt say about automated access.",
+  "verifiedOn": "2026-11-20",
+  "admit": [
+    {
+      "ats": "personio",
+      "board": "saleslayer",
+      "company": "Sales Layer",
+      "measured": "XML feed 200: 3 postings, 3 in Spain, 0 internships today",
+      "robots": "jobs.personio.de robots.txt: User-agent: * Allow: /"
+    },
+    {
+      "ats": "teamtailor",
+      "board": "istobal",
+      "company": "ISTOBAL",
+      "measured": "RSS 200, feed title ISTOBAL GROUP: 5 postings, 5 in Spain, 0 internships today",
+      "robots": "Teamtailor career site robots.txt disallows only /app/, /messages/, /messenger/, /facebook/tab/, /jobs/internal/; Content-Signal: search=no, ai-train=no, ai-input=no"
+    },
+    {
+      "ats": "teamtailor",
+      "board": "actiu",
+      "company": "Actiu",
+      "measured": "RSS 200, feed title ACTIU: 5 postings, 4 in Spain, 0 internships today",
+      "robots": "Teamtailor career site robots.txt disallows only /app/, /messages/, /messenger/, /facebook/tab/, /jobs/internal/; Content-Signal: search=no, ai-train=no, ai-input=no"
+    },
+    {
+      "ats": "teamtailor",
+      "board": "keyrus",
+      "company": "Keyrus",
+      "measured": "RSS 200, feed title Keyrus Portugal: 6 postings, 2 in Spain, 0 internships today",
+      "robots": "Teamtailor career site robots.txt disallows only /app/, /messages/, /messenger/, /facebook/tab/, /jobs/internal/; Content-Signal: search=no, ai-train=no, ai-input=no"
+    }
+  ],
+  "notAdmitted": [
+    {
+      "company": "Odilo, Habitat Inmobiliaria, Jobandtalent",
+      "reason": "The Teamtailor board with their name belongs to another company (feed titles Letmino, HEALTH CITY, a Swedish Job&Talent): a namesake is never admitted."
+    },
+    {
+      "company": "Grant Thornton, Mangopay, Datamaran, Lingokids, Spotahome, Samaipata, Wetaca",
+      "reason": "Their Teamtailor or Personio feed answered with no posting in Spain (20/11/2026)."
+    },
+    {
+      "company": "CERN, OECD (SmartRecruiters)",
+      "reason": "api.smartrecruiters.com/robots.txt says User-agent: * Disallow: / (only LinkedInBot is allowed /v1/companies/), read 20/11/2026; and their application forms show reCAPTCHA. Listed for the assisted queue only, read by hand."
+    },
+    {
+      "company": "European Central Bank",
+      "reason": "Public RSS feed talent.ecb.europa.eu/careers/SearchJobs/feed/ allowed by robots.txt (Allow: /careers), 4 traineeships today; no adapter for this Avature feed yet."
+    }
+  ],
+  "ledger": [
+    {
+      "name": "Personio public XML feed",
+      "url": "https://<company>.jobs.personio.de/xml (and .jobs.personio.com)",
+      "access": "feed",
+      "terms": "robots.txt of jobs.personio.de and jobs.personio.com: \"User-agent: * Allow: /\" (read 20/11/2026); developer.personio.de \"Retrieving open job positions\" documents the feed as \"Description of the positions xml feed of the Personio Recruiting API\" with no access restriction (read 20/11/2026)",
+      "decision": "ADMITTED",
+      "reason": "Public feed meant for integration; Personio forms load without CAPTCHA",
+      "yieldToday": "production catalogue (night of 19/11): 1 internship, Madrid; new board Sales Layer: 0"
+    },
+    {
+      "name": "Teamtailor public RSS feed",
+      "url": "https://<company>.teamtailor.com/jobs.rss",
+      "access": "feed",
+      "terms": "career-site robots.txt: \"User-Agent: * Disallow: /app/ ... Disallow: /jobs/internal/\" and \"Content-Signal: search=no, ai-train=no, ai-input=no\" (read 20/11/2026 on idealista.teamtailor.com); Teamtailor terms page not found (www.teamtailor.com/en/legal/terms-of-service/ answered 404)",
+      "decision": "ADMITTED",
+      "reason": "Access allowed by robots.txt; forms load without CAPTCHA. Open question: ai-input=no asks that the content not be fed to AI models; the night sends descriptions to Claude for analysis. Decide before enabling it",
+      "yieldToday": "production catalogue: 5 Madrid, 2 rest of Spain, 1 abroad without housing, 1 unknown place; new boards ISTOBAL, Actiu, Keyrus: 0"
+    },
+    {
+      "name": "Sales Layer (Valencia)",
+      "url": "https://saleslayer.jobs.personio.de/xml",
+      "access": "feed",
+      "terms": "as Personio feed",
+      "decision": "ADMITTED",
+      "reason": "Feed answered, 3 postings in Spain",
+      "yieldToday": "0 internships"
+    },
+    {
+      "name": "ISTOBAL (Valencia)",
+      "url": "https://istobal.teamtailor.com/jobs.rss",
+      "access": "feed",
+      "terms": "as Teamtailor feed",
+      "decision": "ADMITTED",
+      "reason": "Feed answered under its own name, 5 postings in Spain",
+      "yieldToday": "0 internships"
+    },
+    {
+      "name": "Actiu (Valencia)",
+      "url": "https://actiu.teamtailor.com/jobs.rss",
+      "access": "feed",
+      "terms": "as Teamtailor feed",
+      "decision": "ADMITTED",
+      "reason": "Feed answered under its own name, 4 postings in Spain",
+      "yieldToday": "0 internships"
+    },
+    {
+      "name": "Keyrus (Madrid)",
+      "url": "https://keyrus.teamtailor.com/jobs.rss",
+      "access": "feed",
+      "terms": "as Teamtailor feed",
+      "decision": "ADMITTED",
+      "reason": "Feed answered (Keyrus Portugal board), 2 postings in Spain",
+      "yieldToday": "0 internships"
+    },
+    {
+      "name": "172 Valencia and Madrid companies swept on Teamtailor and Personio",
+      "url": "data/sweep-candidates.json",
+      "access": "feed probe, 388 GETs at one per 0.8 s",
+      "terms": "as the two feeds",
+      "decision": "REJECTED",
+      "reason": "160 have no Teamtailor or Personio board under their name; 3 namesakes; 7 without postings in Spain; 5 already admitted (Culmia, Seedtag, Paack, Paradigma Digital, Multiverse Computing)",
+      "yieldToday": "0"
+    },
+    {
+      "name": "Workday career sites (PwC x2, Santander, BBVA, JLL, Accenture)",
+      "url": "https://<tenant>.<wdN>.myworkdayjobs.com/wday/cxs/<tenant>/<site>/jobs",
+      "access": "ATS board (the endpoint the site's own page calls)",
+      "terms": "robots.txt: Santander \"Allow: /SantanderCareers/ Disallow: /UKSantanderCareers/ Disallow: /refreshFacet/\"; PwC and JLL list their sites as Sitemaps; Accenture answered robots.txt itself with 429 (read 20/11/2026)",
+      "decision": "ADMITTED",
+      "reason": "Already admitted. Now read with the site's internship and Spain filters, one shared pace, stop at the first 429",
+      "yieldToday": "dry fetch 20/11: PwC campus 57 postings of its internship type in Spain, 53 internships by title (2 Valencia, 19 Madrid, 32 rest of Spain; the other 4 are an event and law programmes), read in 19 requests until a 429 on descriptions; PwC experienced 1; BBVA 8 (7 Madrid, 1 Spain); Santander 0 (429); JLL and Accenture 429 at the first request"
+    },
+    {
+      "name": "SmartRecruiters Posting API (CERN, OECD; Deloitte already admitted)",
+      "url": "https://api.smartrecruiters.com/v1/companies/<id>/postings",
+      "access": "API",
+      "terms": "api.smartrecruiters.com/robots.txt: \"User-agent: LinkedInBot Allow: /v1/companies/ User-agent: * Disallow: /\" (read 20/11/2026); docs: \"allows our customers to build fully customizable career sites\"",
+      "decision": "REJECTED",
+      "reason": "robots.txt disallows every other agent; the forms show reCAPTCHA. CERN and OECD stay discoverable by hand for the assisted queue. The already admitted SmartRecruiters board conflicts with this robots.txt: decide before enabling it",
+      "yieldToday": "production catalogue: 2 internships abroad without housing"
+    },
+    {
+      "name": "European Central Bank traineeships",
+      "url": "https://talent.ecb.europa.eu/careers/SearchJobs/feed/",
+      "access": "feed (Avature RSS)",
+      "terms": "robots.txt: \"User-agent: * Allow: /careers Disallow: /careers/*qtvc=\" (read 20/11/2026)",
+      "decision": "REJECTED",
+      "reason": "Permitted, abroad with housing (stipend plus accommodation), but there is no Avature adapter yet",
+      "yieldToday": "4 traineeships in Frankfurt (feed titles)"
+    },
+    {
+      "name": "European Investment Bank",
+      "url": "https://erecruitment.eib.org",
+      "access": "web",
+      "terms": "robots.txt answered 403 (20/11/2026)",
+      "decision": "REJECTED",
+      "reason": "Cannot confirm permission; also no housing",
+      "yieldToday": "not measured"
+    },
+    {
+      "name": "EU Blue Book, European Parliament Schuman, Vulcanus in Japan",
+      "url": "traineeships.ec.europa.eu, apply.ep.europa.eu, eu-japan.eu",
+      "access": "annual calls",
+      "terms": "no feed; EU Login application",
+      "decision": "REJECTED",
+      "reason": "Fixed calls, not postings: a calendar reminder is the right channel",
+      "yieldToday": "0 open postings"
+    },
+    {
+      "name": "Startup Valencia, Lanzadera, Distrito Digital directories",
+      "url": "startupvalencia.org, lanzadera.es, distritodigitalcv.es",
+      "access": "web directory",
+      "terms": "Startup Valencia: ToU prohibits bulk automated scraping; the others were not read",
+      "decision": "REJECTED",
+      "reason": "Not read automatically; candidate names were compiled by hand instead",
+      "yieldToday": "not applicable"
+    },
+    {
+      "name": "InfoJobs API",
+      "url": "https://api.infojobs.net/api/1/offer",
+      "access": "API",
+      "terms": "official API with developer keys",
+      "decision": "REJECTED",
+      "reason": "Needs a developer application registered with an InfoJobs account: the user's action",
+      "yieldToday": "not measured"
+    },
+    {
+      "name": "LinkedIn, Indeed, InfoJobs web, Talentoteca, Erasmus Careers, university intranets (ADEIT, UPV SIE, JobTeaser)",
+      "url": "-",
+      "access": "web",
+      "terms": "forbidden by the contract and by their terms",
+      "decision": "REJECTED",
+      "reason": "Never scraped",
+      "yieldToday": "not applicable"
+    },
+    {
+      "name": "Cámara de Comercio de Valencia, Primer Empleo",
+      "url": "empleo.camaravalencia.com, primerempleo.com",
+      "access": "web",
+      "terms": "terms prohibit automated extraction",
+      "decision": "REJECTED",
+      "reason": "Forbidden; email alerts are the permitted channel",
+      "yieldToday": "not applicable"
+    }
+  ]
+}

@@ -1,0 +1,1021 @@
+[
+  {
+    "name": "Sales Layer",
+    "area": "Valencia",
+    "sector": "startup"
+  },
+  {
+    "name": "Jeff",
+    "area": "Valencia",
+    "sector": "startup"
+  },
+  {
+    "name": "Internxt",
+    "area": "Valencia",
+    "sector": "startup"
+  },
+  {
+    "name": "Zeleros",
+    "area": "Valencia",
+    "sector": "startup"
+  },
+  {
+    "name": "Tyris AI",
+    "area": "Valencia",
+    "sector": "AI",
+    "slugs": [
+      "tyris",
+      "tyrisai"
+    ]
+  },
+  {
+    "name": "Kampaoh",
+    "area": "Valencia",
+    "sector": "startup"
+  },
+  {
+    "name": "Sesame HR",
+    "area": "Valencia",
+    "sector": "startup",
+    "slugs": [
+      "sesamehr",
+      "sesame"
+    ]
+  },
+  {
+    "name": "Gana Energia",
+    "area": "Valencia",
+    "sector": "energy",
+    "slugs": [
+      "ganaenergia"
+    ]
+  },
+  {
+    "name": "Doofinder",
+    "area": "Valencia",
+    "sector": "startup"
+  },
+  {
+    "name": "Nuvolar",
+    "area": "Valencia",
+    "sector": "startup"
+  },
+  {
+    "name": "Bewe",
+    "area": "Valencia",
+    "sector": "startup"
+  },
+  {
+    "name": "Imascono",
+    "area": "Valencia",
+    "sector": "startup"
+  },
+  {
+    "name": "Edicom",
+    "area": "Valencia",
+    "sector": "tech"
+  },
+  {
+    "name": "S2 Grupo",
+    "area": "Valencia",
+    "sector": "tech",
+    "slugs": [
+      "s2grupo"
+    ]
+  },
+  {
+    "name": "Sothis",
+    "area": "Valencia",
+    "sector": "consulting",
+    "slugs": [
+      "sothis",
+      "gruposothis"
+    ]
+  },
+  {
+    "name": "Nunsys",
+    "area": "Valencia",
+    "sector": "tech"
+  },
+  {
+    "name": "Power Electronics",
+    "area": "Valencia",
+    "sector": "industry",
+    "slugs": [
+      "powerelectronics"
+    ]
+  },
+  {
+    "name": "Istobal",
+    "area": "Valencia",
+    "sector": "industry"
+  },
+  {
+    "name": "Demium",
+    "area": "Valencia",
+    "sector": "startup"
+  },
+  {
+    "name": "Lanzadera",
+    "area": "Valencia",
+    "sector": "startup"
+  },
+  {
+    "name": "Clicars",
+    "area": "Valencia",
+    "sector": "startup"
+  },
+  {
+    "name": "Criptan",
+    "area": "Valencia",
+    "sector": "fintech"
+  },
+  {
+    "name": "Bit2Me",
+    "area": "Valencia",
+    "sector": "fintech",
+    "slugs": [
+      "bit2me"
+    ]
+  },
+  {
+    "name": "Wetaca",
+    "area": "Valencia",
+    "sector": "startup"
+  },
+  {
+    "name": "Heura",
+    "area": "Valencia",
+    "sector": "startup",
+    "slugs": [
+      "heura",
+      "heurafoods"
+    ]
+  },
+  {
+    "name": "Bioo",
+    "area": "Valencia",
+    "sector": "startup"
+  },
+  {
+    "name": "Visualnacert",
+    "area": "Valencia",
+    "sector": "startup"
+  },
+  {
+    "name": "Ubikual",
+    "area": "Valencia",
+    "sector": "tech"
+  },
+  {
+    "name": "Consum",
+    "area": "Valencia",
+    "sector": "retail"
+  },
+  {
+    "name": "Actiu",
+    "area": "Valencia",
+    "sector": "industry"
+  },
+  {
+    "name": "Andreu World",
+    "area": "Valencia",
+    "sector": "industry",
+    "slugs": [
+      "andreuworld"
+    ]
+  },
+  {
+    "name": "Porcelanosa",
+    "area": "Valencia",
+    "sector": "industry"
+  },
+  {
+    "name": "Fanpass",
+    "area": "Valencia",
+    "sector": "startup"
+  },
+  {
+    "name": "Holded",
+    "area": "Valencia",
+    "sector": "startup"
+  },
+  {
+    "name": "Plain Concepts",
+    "area": "Valencia",
+    "sector": "AI",
+    "slugs": [
+      "plainconcepts"
+    ]
+  },
+  {
+    "name": "Nucli",
+    "area": "Valencia",
+    "sector": "startup"
+  },
+  {
+    "name": "Trucksters",
+    "area": "Valencia",
+    "sector": "startup"
+  },
+  {
+    "name": "Waynabox",
+    "area": "Valencia",
+    "sector": "startup"
+  },
+  {
+    "name": "Goin",
+    "area": "Valencia",
+    "sector": "startup"
+  },
+  {
+    "name": "Mobilendo",
+    "area": "Valencia",
+    "sector": "startup"
+  },
+  {
+    "name": "Brainstorm",
+    "area": "Valencia",
+    "sector": "startup",
+    "slugs": [
+      "brainstorm"
+    ]
+  },
+  {
+    "name": "Housfy",
+    "area": "Valencia",
+    "sector": "proptech"
+  },
+  {
+    "name": "Grant Thornton",
+    "area": "Valencia",
+    "sector": "consulting",
+    "slugs": [
+      "grantthornton"
+    ]
+  },
+  {
+    "name": "Auren",
+    "area": "Valencia",
+    "sector": "consulting"
+  },
+  {
+    "name": "Barkibu",
+    "area": "Valencia",
+    "sector": "startup"
+  },
+  {
+    "name": "Odilo",
+    "area": "Valencia",
+    "sector": "startup"
+  },
+  {
+    "name": "Pinwheel",
+    "area": "Valencia",
+    "sector": "startup"
+  },
+  {
+    "name": "Stuart",
+    "area": "Valencia",
+    "sector": "startup"
+  },
+  {
+    "name": "Taric",
+    "area": "Valencia",
+    "sector": "startup"
+  },
+  {
+    "name": "Cabify",
+    "area": "Madrid",
+    "sector": "mobility"
+  },
+  {
+    "name": "Clikalia",
+    "area": "Madrid",
+    "sector": "proptech"
+  },
+  {
+    "name": "Urbanitae",
+    "area": "Madrid",
+    "sector": "proptech"
+  },
+  {
+    "name": "Spotahome",
+    "area": "Madrid",
+    "sector": "proptech"
+  },
+  {
+    "name": "Homming",
+    "area": "Madrid",
+    "sector": "proptech"
+  },
+  {
+    "name": "Casafari",
+    "area": "Madrid",
+    "sector": "proptech"
+  },
+  {
+    "name": "Badi",
+    "area": "Madrid",
+    "sector": "proptech"
+  },
+  {
+    "name": "Uniplaces",
+    "area": "Madrid",
+    "sector": "proptech"
+  },
+  {
+    "name": "Housers",
+    "area": "Madrid",
+    "sector": "proptech"
+  },
+  {
+    "name": "Libere",
+    "area": "Madrid",
+    "sector": "proptech",
+    "slugs": [
+      "libere"
+    ]
+  },
+  {
+    "name": "Neinor Homes",
+    "area": "Madrid",
+    "sector": "real estate",
+    "slugs": [
+      "neinor",
+      "neinorhomes"
+    ]
+  },
+  {
+    "name": "Aedas Homes",
+    "area": "Madrid",
+    "sector": "real estate",
+    "slugs": [
+      "aedas",
+      "aedashomes"
+    ]
+  },
+  {
+    "name": "Metrovacesa",
+    "area": "Madrid",
+    "sector": "real estate"
+  },
+  {
+    "name": "Via Celere",
+    "area": "Madrid",
+    "sector": "real estate",
+    "slugs": [
+      "viacelere"
+    ]
+  },
+  {
+    "name": "Culmia",
+    "area": "Madrid",
+    "sector": "real estate"
+  },
+  {
+    "name": "Habitat Inmobiliaria",
+    "area": "Madrid",
+    "sector": "real estate",
+    "slugs": [
+      "habitat"
+    ]
+  },
+  {
+    "name": "Kronos Homes",
+    "area": "Madrid",
+    "sector": "real estate",
+    "slugs": [
+      "kronos",
+      "kronoshomes"
+    ]
+  },
+  {
+    "name": "Vivenio",
+    "area": "Madrid",
+    "sector": "real estate"
+  },
+  {
+    "name": "Merlin Properties",
+    "area": "Madrid",
+    "sector": "real estate",
+    "slugs": [
+      "merlin",
+      "merlinproperties"
+    ]
+  },
+  {
+    "name": "Colonial",
+    "area": "Madrid",
+    "sector": "real estate",
+    "slugs": [
+      "colonial",
+      "inmocolonial"
+    ]
+  },
+  {
+    "name": "Azora",
+    "area": "Madrid",
+    "sector": "real estate"
+  },
+  {
+    "name": "Gesvalt",
+    "area": "Madrid",
+    "sector": "real estate"
+  },
+  {
+    "name": "Tinsa",
+    "area": "Madrid",
+    "sector": "real estate"
+  },
+  {
+    "name": "Haya Real Estate",
+    "area": "Madrid",
+    "sector": "real estate",
+    "slugs": [
+      "haya",
+      "hayarealestate"
+    ]
+  },
+  {
+    "name": "Hipoges",
+    "area": "Madrid",
+    "sector": "real estate"
+  },
+  {
+    "name": "Knight Frank",
+    "area": "Madrid",
+    "sector": "real estate",
+    "slugs": [
+      "knightfrank"
+    ]
+  },
+  {
+    "name": "Catella",
+    "area": "Madrid",
+    "sector": "real estate"
+  },
+  {
+    "name": "Solvia",
+    "area": "Madrid",
+    "sector": "real estate"
+  },
+  {
+    "name": "Aliseda",
+    "area": "Madrid",
+    "sector": "real estate"
+  },
+  {
+    "name": "Arcano Partners",
+    "area": "Madrid",
+    "sector": "finance",
+    "slugs": [
+      "arcano"
+    ]
+  },
+  {
+    "name": "Alantra",
+    "area": "Madrid",
+    "sector": "finance"
+  },
+  {
+    "name": "AZ Capital",
+    "area": "Madrid",
+    "sector": "finance",
+    "slugs": [
+      "azcapital"
+    ]
+  },
+  {
+    "name": "Nfq",
+    "area": "Madrid",
+    "sector": "consulting"
+  },
+  {
+    "name": "Seaya",
+    "area": "Madrid",
+    "sector": "vc"
+  },
+  {
+    "name": "Kibo Ventures",
+    "area": "Madrid",
+    "sector": "vc",
+    "slugs": [
+      "kibo",
+      "kiboventures"
+    ]
+  },
+  {
+    "name": "K Fund",
+    "area": "Madrid",
+    "sector": "vc",
+    "slugs": [
+      "kfund"
+    ]
+  },
+  {
+    "name": "Samaipata",
+    "area": "Madrid",
+    "sector": "vc"
+  },
+  {
+    "name": "JME Ventures",
+    "area": "Madrid",
+    "sector": "vc",
+    "slugs": [
+      "jme",
+      "jmeventures"
+    ]
+  },
+  {
+    "name": "Fintonic",
+    "area": "Madrid",
+    "sector": "fintech"
+  },
+  {
+    "name": "Bnext",
+    "area": "Madrid",
+    "sector": "fintech"
+  },
+  {
+    "name": "Pibank",
+    "area": "Madrid",
+    "sector": "fintech"
+  },
+  {
+    "name": "Unnax",
+    "area": "Madrid",
+    "sector": "fintech"
+  },
+  {
+    "name": "Rebellion Pay",
+    "area": "Madrid",
+    "sector": "fintech",
+    "slugs": [
+      "rebellion",
+      "rebellionpay"
+    ]
+  },
+  {
+    "name": "Payflow",
+    "area": "Madrid",
+    "sector": "fintech"
+  },
+  {
+    "name": "Cobee",
+    "area": "Madrid",
+    "sector": "fintech"
+  },
+  {
+    "name": "Indexa Capital",
+    "area": "Madrid",
+    "sector": "fintech",
+    "slugs": [
+      "indexa",
+      "indexacapital"
+    ]
+  },
+  {
+    "name": "MyInvestor",
+    "area": "Madrid",
+    "sector": "fintech"
+  },
+  {
+    "name": "Finametrix",
+    "area": "Madrid",
+    "sector": "fintech"
+  },
+  {
+    "name": "Lendrock",
+    "area": "Madrid",
+    "sector": "fintech"
+  },
+  {
+    "name": "Pecunpay",
+    "area": "Madrid",
+    "sector": "fintech"
+  },
+  {
+    "name": "Bankinter",
+    "area": "Madrid",
+    "sector": "fintech"
+  },
+  {
+    "name": "Mangopay",
+    "area": "Madrid",
+    "sector": "fintech"
+  },
+  {
+    "name": "Kantox",
+    "area": "Madrid",
+    "sector": "fintech"
+  },
+  {
+    "name": "Devengo",
+    "area": "Madrid",
+    "sector": "fintech"
+  },
+  {
+    "name": "Embat",
+    "area": "Madrid",
+    "sector": "fintech"
+  },
+  {
+    "name": "Abaq",
+    "area": "Madrid",
+    "sector": "fintech"
+  },
+  {
+    "name": "Ziurtagiri",
+    "area": "Madrid",
+    "sector": "fintech"
+  },
+  {
+    "name": "Finanbest",
+    "area": "Madrid",
+    "sector": "fintech"
+  },
+  {
+    "name": "Inbonis",
+    "area": "Madrid",
+    "sector": "fintech"
+  },
+  {
+    "name": "Coverfy",
+    "area": "Madrid",
+    "sector": "fintech"
+  },
+  {
+    "name": "Bdeo",
+    "area": "Madrid",
+    "sector": "insurtech"
+  },
+  {
+    "name": "Seedtag",
+    "area": "Madrid",
+    "sector": "startup"
+  },
+  {
+    "name": "Jobandtalent",
+    "area": "Madrid",
+    "sector": "startup"
+  },
+  {
+    "name": "Ontruck",
+    "area": "Madrid",
+    "sector": "startup"
+  },
+  {
+    "name": "Lingokids",
+    "area": "Madrid",
+    "sector": "startup"
+  },
+  {
+    "name": "Playtomic",
+    "area": "Madrid",
+    "sector": "startup"
+  },
+  {
+    "name": "Wuolah",
+    "area": "Madrid",
+    "sector": "startup"
+  },
+  {
+    "name": "Tiendanimal",
+    "area": "Madrid",
+    "sector": "startup"
+  },
+  {
+    "name": "Paack",
+    "area": "Madrid",
+    "sector": "startup"
+  },
+  {
+    "name": "Bipi",
+    "area": "Madrid",
+    "sector": "startup"
+  },
+  {
+    "name": "Hutten",
+    "area": "Madrid",
+    "sector": "startup"
+  },
+  {
+    "name": "Docline",
+    "area": "Madrid",
+    "sector": "startup"
+  },
+  {
+    "name": "Mediquo",
+    "area": "Madrid",
+    "sector": "startup"
+  },
+  {
+    "name": "Lucca",
+    "area": "Madrid",
+    "sector": "startup"
+  },
+  {
+    "name": "Kenjo",
+    "area": "Madrid",
+    "sector": "startup"
+  },
+  {
+    "name": "Sngular",
+    "area": "Madrid",
+    "sector": "startup"
+  },
+  {
+    "name": "Paradigma Digital",
+    "area": "Madrid",
+    "sector": "consulting",
+    "slugs": [
+      "paradigma",
+      "paradigmadigital"
+    ]
+  },
+  {
+    "name": "Making Science",
+    "area": "Madrid",
+    "sector": "consulting",
+    "slugs": [
+      "makingscience"
+    ]
+  },
+  {
+    "name": "Keepler",
+    "area": "Madrid",
+    "sector": "consulting"
+  },
+  {
+    "name": "Bluetab",
+    "area": "Madrid",
+    "sector": "consulting"
+  },
+  {
+    "name": "Hiberus",
+    "area": "Madrid",
+    "sector": "consulting"
+  },
+  {
+    "name": "Capitole",
+    "area": "Madrid",
+    "sector": "consulting"
+  },
+  {
+    "name": "Vector ITC",
+    "area": "Madrid",
+    "sector": "consulting",
+    "slugs": [
+      "vectoritc"
+    ]
+  },
+  {
+    "name": "Simon-Kucher",
+    "area": "Madrid",
+    "sector": "consulting",
+    "slugs": [
+      "simonkucher"
+    ]
+  },
+  {
+    "name": "Altia",
+    "area": "Madrid",
+    "sector": "consulting"
+  },
+  {
+    "name": "Keyrus",
+    "area": "Madrid",
+    "sector": "consulting"
+  },
+  {
+    "name": "Inetum",
+    "area": "Madrid",
+    "sector": "consulting"
+  },
+  {
+    "name": "Iberian Advisory",
+    "area": "Madrid",
+    "sector": "consulting",
+    "slugs": [
+      "iberianadvisory"
+    ]
+  },
+  {
+    "name": "Analistas Financieros Internacionales",
+    "area": "Madrid",
+    "sector": "consulting",
+    "slugs": [
+      "afi"
+    ]
+  },
+  {
+    "name": "Clarity AI",
+    "area": "Madrid",
+    "sector": "AI",
+    "slugs": [
+      "clarityai",
+      "clarity-ai"
+    ]
+  },
+  {
+    "name": "Graphext",
+    "area": "Madrid",
+    "sector": "AI"
+  },
+  {
+    "name": "Maisa",
+    "area": "Madrid",
+    "sector": "AI",
+    "slugs": [
+      "maisa",
+      "maisaai"
+    ]
+  },
+  {
+    "name": "Narrativa",
+    "area": "Madrid",
+    "sector": "AI"
+  },
+  {
+    "name": "Multiverse Computing",
+    "area": "Madrid",
+    "sector": "AI",
+    "slugs": [
+      "multiversecomputing",
+      "multiverse"
+    ]
+  },
+  {
+    "name": "Sherpa",
+    "area": "Madrid",
+    "sector": "AI",
+    "slugs": [
+      "sherpa",
+      "sherpaai"
+    ]
+  },
+  {
+    "name": "Tinybird",
+    "area": "Madrid",
+    "sector": "AI"
+  },
+  {
+    "name": "Recognai",
+    "area": "Madrid",
+    "sector": "AI"
+  },
+  {
+    "name": "Freepik",
+    "area": "Madrid",
+    "sector": "AI"
+  },
+  {
+    "name": "Codurance",
+    "area": "Madrid",
+    "sector": "AI"
+  },
+  {
+    "name": "Bound",
+    "area": "Madrid",
+    "sector": "AI"
+  },
+  {
+    "name": "Nuclio",
+    "area": "Madrid",
+    "sector": "AI"
+  },
+  {
+    "name": "Datamaran",
+    "area": "Madrid",
+    "sector": "AI"
+  },
+  {
+    "name": "Lighthouse",
+    "area": "Madrid",
+    "sector": "AI"
+  },
+  {
+    "name": "Cleverea",
+    "area": "Madrid",
+    "sector": "AI"
+  },
+  {
+    "name": "Nalanda",
+    "area": "Madrid",
+    "sector": "AI"
+  },
+  {
+    "name": "Genially",
+    "area": "Madrid",
+    "sector": "AI"
+  },
+  {
+    "name": "Factorial",
+    "area": "Madrid",
+    "sector": "AI",
+    "slugs": [
+      "factorial",
+      "factorialhr"
+    ]
+  },
+  {
+    "name": "Typeform",
+    "area": "Madrid",
+    "sector": "AI"
+  },
+  {
+    "name": "TravelPerk",
+    "area": "Madrid",
+    "sector": "AI",
+    "slugs": [
+      "travelperk",
+      "perk"
+    ]
+  },
+  {
+    "name": "Domestika",
+    "area": "Madrid",
+    "sector": "AI"
+  },
+  {
+    "name": "Fever",
+    "area": "Madrid",
+    "sector": "startup",
+    "slugs": [
+      "fever",
+      "feverup"
+    ]
+  },
+  {
+    "name": "Wallapop",
+    "area": "Madrid",
+    "sector": "startup"
+  },
+  {
+    "name": "Glovo",
+    "area": "Madrid",
+    "sector": "startup"
+  },
+  {
+    "name": "Ironhack",
+    "area": "Madrid",
+    "sector": "startup"
+  },
+  {
+    "name": "Nomad",
+    "area": "Madrid",
+    "sector": "startup",
+    "slugs": [
+      "nomad"
+    ]
+  },
+  {
+    "name": "Zapiens",
+    "area": "Madrid",
+    "sector": "startup"
+  },
+  {
+    "name": "Exoticca",
+    "area": "Madrid",
+    "sector": "startup"
+  },
+  {
+    "name": "Holaluz",
+    "area": "Madrid",
+    "sector": "startup"
+  },
+  {
+    "name": "Badi",
+    "area": "Madrid",
+    "sector": "startup"
+  },
+  {
+    "name": "Ulabox",
+    "area": "Madrid",
+    "sector": "startup"
+  },
+  {
+    "name": "Aplazame",
+    "area": "Madrid",
+    "sector": "startup"
+  },
+  {
+    "name": "Cuideo",
+    "area": "Madrid",
+    "sector": "startup"
+  },
+  {
+    "name": "Housell",
+    "area": "Madrid",
+    "sector": "startup"
+  },
+  {
+    "name": "Talent Garden",
+    "area": "Madrid",
+    "sector": "startup",
+    "slugs": [
+      "talentgarden"
+    ]
+  }
+]

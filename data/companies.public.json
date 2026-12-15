@@ -1,0 +1,1999 @@
+[
+{
+"id": "openai",
+"name": "OpenAI",
+"sector": "Frontier/model AI",
+"careerUrl": "https://openai.com/careers/search/?l=66f001f7-02bf-4419-ac0a-07aba9b32751",
+"locations": "US; Europe/EMEA roles visible on current search",
+"origin": "R12-2026-09",
+"boards": [
+{
+"ats": "ashby",
+"board": "openai"
+}
+],
+"boardStats": {
+"total": 826,
+"entry": 0,
+"eu": 88,
+"entryEu": 0,
+"observedAt": "2026-11-10"
+},
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "anthropic",
+"name": "Anthropic",
+"sector": "Frontier/model AI",
+"careerUrl": "https://www.anthropic.com/careers",
+"locations": "US; Europe; role-dependent relocation/visa",
+"origin": "R12-2026-09",
+"boards": [
+{
+"ats": "greenhouse",
+"board": "anthropic"
+}
+],
+"boardStats": {
+"total": 676,
+"entry": 0,
+"eu": 117,
+"entryEu": 0,
+"observedAt": "2026-11-10"
+},
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "mistral-ai",
+"name": "Mistral AI",
+"sector": "Frontier/model AI",
+"careerUrl": "https://mistral.ai/careers/",
+"locations": "Paris; London; other current offices/roles",
+"origin": "R12-2026-09",
+"boards": [],
+"boardStats": null,
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "cohere",
+"name": "Cohere",
+"sector": "Enterprise/frontier AI",
+"careerUrl": "https://cohere.com/careers",
+"locations": "North America; Europe/remote role-dependent",
+"origin": "R12-2026-09",
+"boards": [
+{
+"ats": "ashby",
+"board": "cohere"
+}
+],
+"boardStats": {
+"total": 127,
+"entry": 3,
+"eu": 20,
+"entryEu": 0,
+"observedAt": "2026-11-10"
+},
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "elevenlabs",
+"name": "ElevenLabs",
+"sector": "AI application",
+"careerUrl": "https://elevenlabs.io/careers",
+"locations": "Europe; US; remote role-dependent",
+"origin": "R12-2026-09",
+"boards": [
+{
+"ats": "ashby",
+"board": "elevenlabs"
+}
+],
+"boardStats": {
+"total": 129,
+"entry": 0,
+"eu": 33,
+"entryEu": 0,
+"observedAt": "2026-11-10"
+},
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "synthesia",
+"name": "Synthesia",
+"sector": "AI application",
+"careerUrl": "https://www.synthesia.io/careers",
+"locations": "London/Europe; global role-dependent",
+"origin": "R12-2026-09",
+"boards": [
+{
+"ats": "ashby",
+"board": "synthesia"
+}
+],
+"boardStats": {
+"total": 32,
+"entry": 0,
+"eu": 21,
+"entryEu": 0,
+"observedAt": "2026-11-10"
+},
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "deepl",
+"name": "DeepL",
+"sector": "AI application",
+"careerUrl": "https://www.deepl.com/en/careers",
+"locations": "Germany; Europe; global role-dependent",
+"origin": "R12-2026-09",
+"boards": [
+{
+"ats": "ashby",
+"board": "deepl"
+}
+],
+"boardStats": {
+"total": 8,
+"entry": 0,
+"eu": 6,
+"entryEu": 0,
+"observedAt": "2026-11-10"
+},
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "helsing",
+"name": "Helsing",
+"sector": "AI application / defense",
+"careerUrl": "https://helsing.ai/careers",
+"locations": "Europe",
+"origin": "R12-2026-09",
+"boards": [
+{
+"ats": "greenhouse",
+"board": "helsing"
+}
+],
+"boardStats": {
+"total": 163,
+"entry": 2,
+"eu": 74,
+"entryEu": 2,
+"observedAt": "2026-11-10"
+},
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "wayve",
+"name": "Wayve",
+"sector": "Embodied AI / autonomy",
+"careerUrl": "https://wayve.ai/careers/",
+"locations": "London; US; other role-dependent",
+"origin": "R12-2026-09",
+"boards": [
+{
+"ats": "ashby",
+"board": "wayve"
+}
+],
+"boardStats": {
+"total": 170,
+"entry": 0,
+"eu": 49,
+"entryEu": 0,
+"observedAt": "2026-11-10"
+},
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "poolside",
+"name": "Poolside",
+"sector": "AI developer platform",
+"careerUrl": "https://poolside.ai/careers",
+"locations": "US/Europe role-dependent",
+"origin": "R12-2026-09",
+"boards": [
+{
+"ats": "ashby",
+"board": "poolside"
+}
+],
+"boardStats": {
+"total": 4,
+"entry": 0,
+"eu": 4,
+"entryEu": 0,
+"observedAt": "2026-11-10"
+},
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "glean",
+"name": "Glean",
+"sector": "Enterprise AI / knowledge",
+"careerUrl": "https://www.glean.com/careers",
+"locations": "US; Europe role-dependent",
+"origin": "R12-2026-09",
+"boards": [],
+"boardStats": null,
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "harvey",
+"name": "Harvey",
+"sector": "Vertical AI / legal",
+"careerUrl": "https://www.harvey.ai/careers",
+"locations": "US; UK/Europe role-dependent",
+"origin": "R12-2026-09",
+"boards": [
+{
+"ats": "ashby",
+"board": "harvey"
+}
+],
+"boardStats": {
+"total": 377,
+"entry": 2,
+"eu": 68,
+"entryEu": 0,
+"observedAt": "2026-11-10"
+},
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "sierra",
+"name": "Sierra",
+"sector": "Enterprise AI agents",
+"careerUrl": "https://sierra.ai/careers",
+"locations": "US; role-dependent",
+"origin": "R12-2026-09",
+"boards": [
+{
+"ats": "ashby",
+"board": "sierra"
+}
+],
+"boardStats": {
+"total": 214,
+"entry": 8,
+"eu": 66,
+"entryEu": 2,
+"observedAt": "2026-11-10"
+},
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "writer",
+"name": "Writer",
+"sector": "Enterprise generative AI",
+"careerUrl": "https://writer.com/company/careers/",
+"locations": "US; Europe role-dependent",
+"origin": "R12-2026-09",
+"boards": [
+{
+"ats": "ashby",
+"board": "writer"
+}
+],
+"boardStats": {
+"total": 46,
+"entry": 0,
+"eu": 11,
+"entryEu": 0,
+"observedAt": "2026-11-10"
+},
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "perplexity",
+"name": "Perplexity",
+"sector": "AI search / consumer-product",
+"careerUrl": "https://www.perplexity.ai/hub/careers",
+"locations": "US; role-dependent",
+"origin": "R12-2026-09",
+"boards": [
+{
+"ats": "ashby",
+"board": "perplexity"
+}
+],
+"boardStats": {
+"total": 136,
+"entry": 6,
+"eu": 8,
+"entryEu": 2,
+"observedAt": "2026-11-10"
+},
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "scale-ai",
+"name": "Scale AI",
+"sector": "AI infrastructure/data",
+"careerUrl": "https://scale.com/careers",
+"locations": "US; UK/Europe role-dependent",
+"origin": "R12-2026-09",
+"boards": [
+{
+"ats": "greenhouse",
+"board": "scaleai"
+}
+],
+"boardStats": {
+"total": 168,
+"entry": 8,
+"eu": 18,
+"entryEu": 2,
+"observedAt": "2026-11-10"
+},
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "lovable",
+"name": "Lovable",
+"sector": "AI-native software creation",
+"careerUrl": "https://lovable.dev/careers?location=Remote",
+"locations": "Stockholm; London; US; remote role-dependent",
+"origin": "R12-2026-09",
+"boards": [
+{
+"ats": "greenhouse",
+"board": "lovable"
+}
+],
+"boardStats": {
+"total": 59,
+"entry": 0,
+"eu": 0,
+"entryEu": 0,
+"observedAt": "2026-11-10"
+},
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "photoroom",
+"name": "Photoroom",
+"sector": "AI-native visual product",
+"careerUrl": "https://www.photoroom.com/company",
+"locations": "Paris; Europe; role-dependent",
+"origin": "R12-2026-09",
+"boards": [
+{
+"ats": "ashby",
+"board": "photoroom"
+}
+],
+"boardStats": {
+"total": 7,
+"entry": 0,
+"eu": 6,
+"entryEu": 0,
+"observedAt": "2026-11-10"
+},
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "legora",
+"name": "Legora",
+"sector": "Vertical AI / legal",
+"careerUrl": "https://legora.com/careers",
+"locations": "Stockholm/London/US role-dependent",
+"origin": "R12-2026-09",
+"boards": [
+{
+"ats": "ashby",
+"board": "legora"
+}
+],
+"boardStats": {
+"total": 325,
+"entry": 0,
+"eu": 52,
+"entryEu": 0,
+"observedAt": "2026-11-10"
+},
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "celonis",
+"name": "Celonis",
+"sector": "Process intelligence / enterprise automation",
+"careerUrl": "https://careers.celonis.com/",
+"locations": "Munich; Madrid; Europe; global",
+"origin": "R12-2026-09",
+"boards": [
+{
+"ats": "greenhouse",
+"board": "celonis"
+}
+],
+"boardStats": {
+"total": 241,
+"entry": 15,
+"eu": 89,
+"entryEu": 7,
+"observedAt": "2026-11-10"
+},
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "uipath",
+"name": "UiPath",
+"sector": "Enterprise automation / agentic automation",
+"careerUrl": "https://www.uipath.com/careers",
+"locations": "Europe; global",
+"origin": "R12-2026-09",
+"boards": [
+{
+"ats": "ashby",
+"board": "uipath"
+}
+],
+"boardStats": {
+"total": 101,
+"entry": 2,
+"eu": 36,
+"entryEu": 0,
+"observedAt": "2026-11-10"
+},
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "servicenow",
+"name": "ServiceNow",
+"sector": "Enterprise workflow platform",
+"careerUrl": "https://careers.servicenow.com/",
+"locations": "Europe; global",
+"origin": "R12-2026-09",
+"boards": [],
+"boardStats": null,
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "databricks",
+"name": "Databricks",
+"sector": "Data/AI platform",
+"careerUrl": "https://www.databricks.com/company/careers",
+"locations": "Europe; global",
+"origin": "R12-2026-09",
+"boards": [
+{
+"ats": "greenhouse",
+"board": "databricks"
+}
+],
+"boardStats": {
+"total": 919,
+"entry": 23,
+"eu": 192,
+"entryEu": 10,
+"observedAt": "2026-11-10"
+},
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "snowflake",
+"name": "Snowflake",
+"sector": "Cloud data/AI platform",
+"careerUrl": "https://careers.snowflake.com/us/en",
+"locations": "Europe; global",
+"origin": "R12-2026-09",
+"boards": [
+{
+"ats": "ashby",
+"board": "snowflake"
+}
+],
+"boardStats": {
+"total": 371,
+"entry": 6,
+"eu": 93,
+"entryEu": 2,
+"observedAt": "2026-11-10"
+},
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "dataiku",
+"name": "Dataiku",
+"sector": "Enterprise AI platform",
+"careerUrl": "https://www.dataiku.com/company/careers",
+"locations": "France; Europe; global",
+"origin": "R12-2026-09",
+"boards": [
+{
+"ats": "greenhouse",
+"board": "dataiku"
+}
+],
+"boardStats": {
+"total": 14,
+"entry": 1,
+"eu": 11,
+"entryEu": 1,
+"observedAt": "2026-11-10"
+},
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "automation-anywhere",
+"name": "Automation Anywhere",
+"sector": "Enterprise automation",
+"careerUrl": "https://www.automationanywhere.com/company/careers",
+"locations": "Europe/global role-dependent",
+"origin": "R12-2026-09",
+"boards": [],
+"boardStats": null,
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "workato",
+"name": "Workato",
+"sector": "Integration / workflow automation",
+"careerUrl": "https://www.workato.com/careers",
+"locations": "Europe/global role-dependent",
+"origin": "R12-2026-09",
+"boards": [
+{
+"ats": "greenhouse",
+"board": "workato"
+}
+],
+"boardStats": {
+"total": 58,
+"entry": 1,
+"eu": 16,
+"entryEu": 0,
+"observedAt": "2026-11-10"
+},
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "salesforce",
+"name": "Salesforce",
+"sector": "Big Tech / enterprise software",
+"careerUrl": "https://www.salesforce.com/company/careers/",
+"locations": "Europe; global",
+"origin": "R12-2026-09",
+"boards": [],
+"boardStats": null,
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "microsoft",
+"name": "Microsoft",
+"sector": "Big Tech / cloud / AI",
+"careerUrl": "https://careers.microsoft.com/v2/global/en/home.html",
+"locations": "Spain; Europe; global",
+"origin": "R12-2026-09",
+"boards": [],
+"boardStats": null,
+"programs": [
+{
+"name": "Estudiantes y recién graduados",
+"url": "https://careers.microsoft.com/v2/global/en/students",
+"observedAt": "2026-11-10"
+}
+],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "google",
+"name": "Google",
+"sector": "Big Tech / AI / cloud",
+"careerUrl": "https://www.google.com/about/careers/applications/",
+"locations": "Spain/Europe; global",
+"origin": "R12-2026-09",
+"boards": [],
+"boardStats": null,
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "amazon",
+"name": "Amazon",
+"sector": "Big Tech / cloud / operations",
+"careerUrl": "https://www.amazon.jobs/en/",
+"locations": "Spain/Europe; global",
+"origin": "R12-2026-09",
+"boards": [],
+"boardStats": null,
+"programs": [
+{
+"name": "Programas universitarios",
+"url": "https://www.amazon.jobs/content/en/career-programs/university",
+"observedAt": "2026-11-10"
+}
+],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "nvidia",
+"name": "NVIDIA",
+"sector": "AI infrastructure / computing",
+"careerUrl": "https://www.nvidia.com/en-us/about-nvidia/careers/",
+"locations": "Europe; global",
+"origin": "R12-2026-09",
+"boards": [],
+"boardStats": null,
+"programs": [
+{
+"name": "University Recruiting",
+"url": "https://www.nvidia.com/en-us/about-nvidia/careers/university-recruiting/",
+"observedAt": "2026-11-10"
+}
+],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "oracle",
+"name": "Oracle",
+"sector": "Big Tech / enterprise cloud",
+"careerUrl": "https://www.oracle.com/careers/",
+"locations": "Spain/Europe; global",
+"origin": "R12-2026-09",
+"boards": [],
+"boardStats": null,
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "ibm",
+"name": "IBM",
+"sector": "Enterprise AI / consulting / technology",
+"careerUrl": "https://www.ibm.com/careers",
+"locations": "Spain/Europe; global",
+"origin": "R12-2026-09",
+"boards": [],
+"boardStats": null,
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "adobe",
+"name": "Adobe",
+"sector": "Creative/product software + AI",
+"careerUrl": "https://www.adobe.com/careers.html",
+"locations": "Europe; global",
+"origin": "R12-2026-09",
+"boards": [],
+"boardStats": null,
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "hubspot",
+"name": "HubSpot",
+"sector": "SaaS / CRM",
+"careerUrl": "https://www.hubspot.com/careers",
+"locations": "Europe; global",
+"origin": "R12-2026-09",
+"boards": [],
+"boardStats": null,
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "atlassian",
+"name": "Atlassian",
+"sector": "SaaS / collaboration",
+"careerUrl": "https://www.atlassian.com/company/careers",
+"locations": "Europe; global",
+"origin": "R12-2026-09",
+"boards": [],
+"boardStats": null,
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "revolut",
+"name": "Revolut",
+"sector": "Fintech / banking",
+"careerUrl": "https://www.revolut.com/careers/",
+"locations": "Spain; Europe; global",
+"origin": "R12-2026-09",
+"boards": [],
+"boardStats": null,
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "wise",
+"name": "Wise",
+"sector": "Fintech / payments",
+"careerUrl": "https://wise.jobs/",
+"locations": "Europe; global",
+"origin": "R12-2026-09",
+"boards": [
+{
+"ats": "greenhouse",
+"board": "wise"
+}
+],
+"boardStats": {
+"total": 18,
+"entry": 0,
+"eu": 0,
+"entryEu": 0,
+"observedAt": "2026-11-10"
+},
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "stripe",
+"name": "Stripe",
+"sector": "Fintech / developer payments",
+"careerUrl": "https://stripe.com/careers",
+"locations": "Europe; global",
+"origin": "R12-2026-09",
+"boards": [
+{
+"ats": "greenhouse",
+"board": "stripe"
+}
+],
+"boardStats": {
+"total": 773,
+"entry": 35,
+"eu": 258,
+"entryEu": 6,
+"observedAt": "2026-11-10"
+},
+"programs": [
+{
+"name": "University",
+"url": "https://stripe.com/jobs/university",
+"observedAt": "2026-11-10"
+}
+],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "adyen",
+"name": "Adyen",
+"sector": "Fintech / payments",
+"careerUrl": "https://careers.adyen.com/",
+"locations": "Europe; global",
+"origin": "R12-2026-09",
+"boards": [
+{
+"ats": "greenhouse",
+"board": "adyen"
+}
+],
+"boardStats": {
+"total": 250,
+"entry": 0,
+"eu": 100,
+"entryEu": 0,
+"observedAt": "2026-11-10"
+},
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "n26",
+"name": "N26",
+"sector": "Fintech / digital banking",
+"careerUrl": "https://n26.com/en-eu/careers",
+"locations": "Germany; Europe",
+"origin": "R12-2026-09",
+"boards": [
+{
+"ats": "greenhouse",
+"board": "n26"
+}
+],
+"boardStats": {
+"total": 34,
+"entry": 0,
+"eu": 34,
+"entryEu": 0,
+"observedAt": "2026-11-10"
+},
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "qonto",
+"name": "Qonto",
+"sector": "Fintech / business banking",
+"careerUrl": "https://qonto.com/en/careers",
+"locations": "France; Spain; Europe",
+"origin": "R12-2026-09",
+"boards": [{ "ats": "ashby", "board": "qonto" }],
+"boardStats": null,
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "monzo",
+"name": "Monzo",
+"sector": "Fintech / digital banking",
+"careerUrl": "https://monzo.com/careers",
+"locations": "UK",
+"origin": "R12-2026-09",
+"boards": [
+{
+"ats": "greenhouse",
+"board": "monzo"
+}
+],
+"boardStats": {
+"total": 63,
+"entry": 0,
+"eu": 62,
+"entryEu": 0,
+"observedAt": "2026-11-10"
+},
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "checkout-com",
+"name": "Checkout.com",
+"sector": "Fintech / payments",
+"careerUrl": "https://www.checkout.com/careers",
+"locations": "UK/Europe; global",
+"origin": "R12-2026-09",
+"boards": [],
+"boardStats": null,
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "raisin",
+"name": "Raisin",
+"sector": "Fintech / savings marketplace",
+"careerUrl": "https://www.raisin.com/en/corporate/careers/",
+"locations": "Berlin; Madrid; Europe",
+"origin": "R12-2026-09",
+"boards": [
+{
+"ats": "greenhouse",
+"board": "raisin"
+}
+],
+"boardStats": {
+"total": 32,
+"entry": 3,
+"eu": 24,
+"entryEu": 3,
+"observedAt": "2026-11-10"
+},
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "mollie",
+"name": "Mollie",
+"sector": "Fintech / payments",
+"careerUrl": "https://jobs.mollie.com/",
+"locations": "Amsterdam; Europe",
+"origin": "R12-2026-09",
+"boards": [
+{
+"ats": "ashby",
+"board": "mollie"
+}
+],
+"boardStats": {
+"total": 49,
+"entry": 1,
+"eu": 31,
+"entryEu": 0,
+"observedAt": "2026-11-10"
+},
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "sumup",
+"name": "SumUp",
+"sector": "Fintech / merchant services",
+"careerUrl": "https://www.sumup.com/careers/",
+"locations": "Europe; global",
+"origin": "R12-2026-09",
+"boards": [
+{
+"ats": "greenhouse",
+"board": "sumup"
+}
+],
+"boardStats": {
+"total": 343,
+"entry": 3,
+"eu": 73,
+"entryEu": 2,
+"observedAt": "2026-11-10"
+},
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "mastercard",
+"name": "Mastercard",
+"sector": "Payments / financial infrastructure",
+"careerUrl": "https://careers.mastercard.com/us/en",
+"locations": "Spain/Europe; global",
+"origin": "R12-2026-09",
+"boards": [],
+"boardStats": null,
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "american-express",
+"name": "American Express",
+"sector": "Financial services / payments",
+"careerUrl": "https://www.americanexpress.com/en-us/careers/",
+"locations": "Spain/Europe; global",
+"origin": "R12-2026-09",
+"boards": [],
+"boardStats": null,
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "factorial",
+"name": "Factorial",
+"sector": "SaaS / HR tech",
+"careerUrl": "https://careers.factorialhr.com/",
+"locations": "Barcelona; Spain; Europe",
+"origin": "R12-2026-09",
+"boards": [],
+"boardStats": null,
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "personio",
+"name": "Personio",
+"sector": "SaaS / HR tech",
+"careerUrl": "https://www.personio.com/about-personio/careers/",
+"locations": "Germany; Spain/Europe role-dependent",
+"origin": "R12-2026-09",
+"boards": [],
+"boardStats": null,
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "miro",
+"name": "Miro",
+"sector": "SaaS / collaboration",
+"careerUrl": "https://miro.com/careers/",
+"locations": "Europe; US; global",
+"origin": "R12-2026-09",
+"boards": [
+{
+"ats": "ashby",
+"board": "miro"
+}
+],
+"boardStats": {
+"total": 15,
+"entry": 0,
+"eu": 2,
+"entryEu": 0,
+"observedAt": "2026-11-10"
+},
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "typeform",
+"name": "Typeform",
+"sector": "SaaS / product-led software",
+"careerUrl": "https://www.typeform.com/careers",
+"locations": "Barcelona; Europe",
+"origin": "R12-2026-09",
+"boards": [
+{
+"ats": "greenhouse",
+"board": "typeform"
+}
+],
+"boardStats": {
+"total": 6,
+"entry": 0,
+"eu": 6,
+"entryEu": 0,
+"observedAt": "2026-11-10"
+},
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "perk",
+"name": "Perk",
+"sector": "Travel-tech / SaaS",
+"careerUrl": "https://www.perk.com/careers/",
+"locations": "Barcelona; Europe; global",
+"origin": "R12-2026-09",
+"boards": [
+{
+"ats": "ashby",
+"board": "perk"
+}
+],
+"boardStats": {
+"total": 125,
+"entry": 1,
+"eu": 93,
+"entryEu": 0,
+"observedAt": "2026-11-10"
+},
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "alan",
+"name": "Alan",
+"sector": "Insurtech / product scaleup",
+"careerUrl": "https://alan.com/en/careers",
+"locations": "France; Europe",
+"origin": "R12-2026-09",
+"boards": [
+{
+"ats": "ashby",
+"board": "alan"
+}
+],
+"boardStats": {
+"total": 134,
+"entry": 9,
+"eu": 80,
+"entryEu": 8,
+"observedAt": "2026-11-10"
+},
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "pigment",
+"name": "Pigment",
+"sector": "Enterprise SaaS / planning",
+"careerUrl": "https://www.pigment.com/careers",
+"locations": "Paris; Europe; US",
+"origin": "R12-2026-09",
+"boards": [
+{
+"ats": "lever",
+"board": "pigment"
+}
+],
+"boardStats": {
+"total": 129,
+"entry": 4,
+"eu": 66,
+"entryEu": 4,
+"observedAt": "2026-11-10"
+},
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "contentful",
+"name": "Contentful",
+"sector": "Enterprise SaaS / content platform",
+"careerUrl": "https://www.contentful.com/careers/",
+"locations": "Europe; global",
+"origin": "R12-2026-09",
+"boards": [
+{
+"ats": "greenhouse",
+"board": "contentful"
+}
+],
+"boardStats": {
+"total": 31,
+"entry": 0,
+"eu": 18,
+"entryEu": 0,
+"observedAt": "2026-11-10"
+},
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "deel",
+"name": "Deel",
+"sector": "HR/payroll tech",
+"careerUrl": "https://www.deel.com/careers/",
+"locations": "Global / remote",
+"origin": "R12-2026-09",
+"boards": [],
+"boardStats": null,
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "remote",
+"name": "Remote",
+"sector": "HR/payroll tech",
+"careerUrl": "https://remote.com/careers",
+"locations": "Global / remote",
+"origin": "R12-2026-09",
+"boards": [
+{
+"ats": "greenhouse",
+"board": "remote"
+}
+],
+"boardStats": {
+"total": 2,
+"entry": 0,
+"eu": 0,
+"entryEu": 0,
+"observedAt": "2026-11-10"
+},
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "fin",
+"name": "Fin",
+"sector": "AI customer-service platform",
+"careerUrl": "https://fin.ai/careers",
+"locations": "US/Europe role-dependent",
+"origin": "R12-2026-09",
+"boards": [
+{
+"ats": "ashby",
+"board": "fin"
+}
+],
+"boardStats": {
+"total": 9,
+"entry": 0,
+"eu": 1,
+"entryEu": 0,
+"observedAt": "2026-11-10"
+},
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "notion",
+"name": "Notion",
+"sector": "Productivity SaaS",
+"careerUrl": "https://www.notion.com/careers",
+"locations": "US/Europe role-dependent",
+"origin": "R12-2026-09",
+"boards": [
+{
+"ats": "ashby",
+"board": "notion"
+}
+],
+"boardStats": {
+"total": 153,
+"entry": 9,
+"eu": 41,
+"entryEu": 1,
+"observedAt": "2026-11-10"
+},
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "figma",
+"name": "Figma",
+"sector": "Design/product SaaS",
+"careerUrl": "https://www.figma.com/careers/",
+"locations": "US/Europe role-dependent",
+"origin": "R12-2026-09",
+"boards": [
+{
+"ats": "greenhouse",
+"board": "figma"
+}
+],
+"boardStats": {
+"total": 143,
+"entry": 10,
+"eu": 31,
+"entryEu": 1,
+"observedAt": "2026-11-10"
+},
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "monday-com",
+"name": "monday.com",
+"sector": "Work-management SaaS",
+"careerUrl": "https://monday.com/careers/",
+"locations": "Europe; global",
+"origin": "R12-2026-09",
+"boards": [],
+"boardStats": null,
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "bcg-x",
+"name": "BCG X",
+"sector": "Consulting / AI & digital build",
+"careerUrl": "https://careers.bcg.com/global/en/x",
+"locations": "Madrid/Europe; global",
+"origin": "R12-2026-09",
+"boards": [],
+"boardStats": null,
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "mckinsey---company",
+"name": "McKinsey & Company",
+"sector": "Consulting / transformation",
+"careerUrl": "https://www.mckinsey.com/careers/home",
+"locations": "Madrid/Europe; global",
+"origin": "R12-2026-09",
+"boards": [],
+"boardStats": null,
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "bain---company",
+"name": "Bain & Company",
+"sector": "Consulting / transformation",
+"careerUrl": "https://www.bain.com/careers/",
+"locations": "Madrid/Europe; global",
+"origin": "R12-2026-09",
+"boards": [],
+"boardStats": null,
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "accenture",
+"name": "Accenture",
+"sector": "Consulting / technology transformation",
+"careerUrl": "https://www.accenture.com/us-en/careers",
+"locations": "Spain; Europe; global",
+"origin": "R12-2026-09",
+"boards": [],
+"boardStats": null,
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "deloitte",
+"name": "Deloitte",
+"sector": "Consulting / technology transformation",
+"careerUrl": "https://www.deloitte.com/global/en/careers.html",
+"locations": "Spain; Europe; global",
+"origin": "R12-2026-09",
+"boards": [],
+"boardStats": null,
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "capgemini",
+"name": "Capgemini",
+"sector": "Consulting / engineering / technology",
+"careerUrl": "https://www.capgemini.com/careers/",
+"locations": "Spain; Europe; global",
+"origin": "R12-2026-09",
+"boards": [],
+"boardStats": null,
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "ey",
+"name": "EY",
+"sector": "Consulting / technology transformation",
+"careerUrl": "https://www.ey.com/en_gl/careers",
+"locations": "Spain; Europe; global",
+"origin": "R12-2026-09",
+"boards": [],
+"boardStats": null,
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "pwc",
+"name": "PwC",
+"sector": "Consulting / technology transformation",
+"careerUrl": "https://www.pwc.com/gx/en/careers.html",
+"locations": "Spain; Europe; global",
+"origin": "R12-2026-09",
+"boards": [],
+"boardStats": null,
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "strategy",
+"name": "Strategy&",
+"sector": "Strategy consulting",
+"careerUrl": "https://www.strategyand.pwc.com/gx/en/join-us.html",
+"locations": "Spain/Europe; global",
+"origin": "R12-2026-09",
+"boards": [],
+"boardStats": null,
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "oliver-wyman",
+"name": "Oliver Wyman",
+"sector": "Consulting",
+"careerUrl": "https://www.oliverwyman.com/careers.html",
+"locations": "Madrid/Europe; global",
+"origin": "R12-2026-09",
+"boards": [
+{
+"ats": "lever",
+"board": "oliverwyman"
+}
+],
+"boardStats": {
+"total": 2,
+"entry": 0,
+"eu": 0,
+"entryEu": 0,
+"observedAt": "2026-11-10"
+},
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "roland-berger",
+"name": "Roland Berger",
+"sector": "Consulting",
+"careerUrl": "https://www.rolandberger.com/en/Join/All-Jobs/",
+"locations": "Spain/Europe; global",
+"origin": "R12-2026-09",
+"boards": [],
+"boardStats": null,
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "kearney",
+"name": "Kearney",
+"sector": "Consulting",
+"careerUrl": "https://www.kearney.com/careers",
+"locations": "Spain/Europe; global",
+"origin": "R12-2026-09",
+"boards": [],
+"boardStats": null,
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "thoughtworks",
+"name": "Thoughtworks",
+"sector": "Digital product / software consulting",
+"careerUrl": "https://www.thoughtworks.com/careers",
+"locations": "Spain/Europe; global",
+"origin": "R12-2026-09",
+"boards": [
+{
+"ats": "greenhouse",
+"board": "thoughtworks"
+}
+],
+"boardStats": {
+"total": 44,
+"entry": 6,
+"eu": 6,
+"entryEu": 0,
+"observedAt": "2026-11-10"
+},
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "publicis-sapient",
+"name": "Publicis Sapient",
+"sector": "Digital business transformation",
+"careerUrl": "https://careers.publicissapient.com/",
+"locations": "Europe; global",
+"origin": "R12-2026-09",
+"boards": [],
+"boardStats": null,
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "ntt-data",
+"name": "NTT DATA",
+"sector": "Technology services / transformation",
+"careerUrl": "https://careers.nttdata.com/global/en",
+"locations": "Spain; Europe; global",
+"origin": "R12-2026-09",
+"boards": [],
+"boardStats": null,
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "spotahome",
+"name": "Spotahome",
+"sector": "PropTech / marketplace",
+"careerUrl": "https://spotahome.jobs.personio.com/",
+"locations": "Madrid; Spain/Europe",
+"origin": "R12-2026-09",
+"boards": [],
+"boardStats": null,
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "clikalia",
+"name": "Clikalia",
+"sector": "PropTech / residential transaction",
+"careerUrl": "https://clikalia.es/en/trabaja-con-nosotros",
+"locations": "Spain; Portugal; France",
+"origin": "R12-2026-09",
+"boards": [],
+"boardStats": null,
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "casavo",
+"name": "Casavo",
+"sector": "PropTech / residential marketplace",
+"careerUrl": "https://casavo.com/en/careers/",
+"locations": "Italy/Europe",
+"origin": "R12-2026-09",
+"boards": [],
+"boardStats": null,
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "cbre",
+"name": "CBRE",
+"sector": "Real estate services / digital & technology",
+"careerUrl": "https://www.cbre.com/careers",
+"locations": "Spain/Europe; global",
+"origin": "R12-2026-09",
+"boards": [],
+"boardStats": null,
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "colliers",
+"name": "Colliers",
+"sector": "Real estate services",
+"careerUrl": "https://careers.colliers.com/",
+"locations": "Europe; global",
+"origin": "R12-2026-09",
+"boards": [],
+"boardStats": null,
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "procore",
+"name": "Procore",
+"sector": "Construction software",
+"careerUrl": "https://careers.procore.com/",
+"locations": "Europe/US; global",
+"origin": "R12-2026-09",
+"boards": [],
+"boardStats": null,
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "zillow",
+"name": "Zillow",
+"sector": "PropTech / marketplace",
+"careerUrl": "https://www.zillow.com/careers/",
+"locations": "US",
+"origin": "R12-2026-09",
+"boards": [],
+"boardStats": null,
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "airbnb",
+"name": "Airbnb",
+"sector": "Marketplace / travel tech",
+"careerUrl": "https://careers.airbnb.com/",
+"locations": "Europe; global",
+"origin": "R12-2026-09",
+"boards": [
+{
+"ats": "greenhouse",
+"board": "airbnb"
+}
+],
+"boardStats": {
+"total": 206,
+"entry": 0,
+"eu": 48,
+"entryEu": 0,
+"observedAt": "2026-11-10"
+},
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "booking-com",
+"name": "Booking.com",
+"sector": "Travel tech / marketplace",
+"careerUrl": "https://careers.booking.com/",
+"locations": "Amsterdam/Europe; global",
+"origin": "R12-2026-09",
+"boards": [],
+"boardStats": null,
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "dhl",
+"name": "DHL",
+"sector": "Logistics / applied AI transformation",
+"careerUrl": "https://careers.dhl.com/global/en",
+"locations": "Spain; Europe; global",
+"origin": "R12-2026-09",
+"boards": [],
+"boardStats": null,
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "airbus",
+"name": "Airbus",
+"sector": "Industrial / aerospace transformation",
+"careerUrl": "https://www.airbus.com/en/careers",
+"locations": "Spain; Europe; global",
+"origin": "R12-2026-09",
+"boards": [],
+"boardStats": null,
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "bosch",
+"name": "Bosch",
+"sector": "Industrial / automation",
+"careerUrl": "https://www.bosch.com/careers/",
+"locations": "Europe; global",
+"origin": "R12-2026-09",
+"boards": [],
+"boardStats": null,
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "maersk",
+"name": "Maersk",
+"sector": "Logistics / digital transformation",
+"careerUrl": "https://www.maersk.com/careers",
+"locations": "Europe; global",
+"origin": "R12-2026-09",
+"boards": [],
+"boardStats": null,
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "grab",
+"name": "Grab",
+"sector": "Southeast Asia superapp / mobility-fintech marketplace",
+"careerUrl": "https://www.grab.careers/en/locations/singapore/",
+"locations": "Singapore HQ; Southeast Asia",
+"origin": "R12-2026-09",
+"boards": [],
+"boardStats": null,
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "sea",
+"name": "Sea",
+"sector": "Consumer internet / ecommerce-gaming-fintech group with AI Lab",
+"careerUrl": "https://career.sea.com/",
+"locations": "Singapore HQ; Southeast Asia / Taiwan",
+"origin": "R12-2026-09",
+"boards": [],
+"boardStats": null,
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "ncs",
+"name": "NCS",
+"sector": "Singapore technology services / AI transformation",
+"careerUrl": "https://www.ncs.co/en-sg/careers/",
+"locations": "Singapore; APAC",
+"origin": "R12-2026-09",
+"boards": [],
+"boardStats": null,
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "airwallex",
+"name": "Airwallex",
+"sector": "Global payments & financial infrastructure / AI-native finance",
+"careerUrl": "https://careers.airwallex.com/",
+"locations": "Singapore; Hong Kong; APAC; global",
+"origin": "R12-2026-09",
+"boards": [
+{
+"ats": "ashby",
+"board": "airwallex"
+}
+],
+"boardStats": {
+"total": 490,
+"entry": 0,
+"eu": 89,
+"entryEu": 0,
+"observedAt": "2026-11-10"
+},
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "ant-international",
+"name": "Ant International",
+"sector": "Cross-border payments / embedded finance / agentic payments",
+"careerUrl": "https://www.ant-intl.com/en/career/?RefID=speaker",
+"locations": "Singapore; Hong Kong; Tokyo; Seoul; global",
+"origin": "R12-2026-09",
+"boards": [],
+"boardStats": null,
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "sakana-ai",
+"name": "Sakana AI",
+"sector": "Frontier AI lab + enterprise AI products",
+"careerUrl": "https://sakana.ai/careers/",
+"locations": "Tokyo",
+"origin": "R12-2026-09",
+"boards": [],
+"boardStats": null,
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "preferred-networks",
+"name": "Preferred Networks",
+"sector": "Vertically integrated AI chips, models and industrial applications",
+"careerUrl": "https://www.preferred.jp/en/careers",
+"locations": "Tokyo / Japan",
+"origin": "R12-2026-09",
+"boards": [],
+"boardStats": null,
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "layerx",
+"name": "LayerX",
+"sector": "Back-office SaaS / AI Workforce / agentic workflow automation",
+"careerUrl": "https://jobs.layerx.co.jp/",
+"locations": "Tokyo / Japan",
+"origin": "R12-2026-09",
+"boards": [],
+"boardStats": null,
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "mercari",
+"name": "Mercari",
+"sector": "Consumer marketplace + fintech product company",
+"careerUrl": "https://careers.mercari.com/en/",
+"locations": "Tokyo / Japan",
+"origin": "R12-2026-09",
+"boards": [],
+"boardStats": null,
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "smarthr",
+"name": "SmartHR",
+"sector": "HR SaaS / AI employee portal",
+"careerUrl": "https://recruit.smarthr.co.jp/",
+"locations": "Tokyo / Japan",
+"origin": "R12-2026-09",
+"boards": [],
+"boardStats": null,
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "upstage",
+"name": "Upstage",
+"sector": "Enterprise LLM / Document AI / agentic workflows",
+"careerUrl": "https://careers.upstage.ai/en/upstage",
+"locations": "Seoul; Tokyo; remote model with constraints",
+"origin": "R12-2026-09",
+"boards": [],
+"boardStats": null,
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "naver",
+"name": "NAVER",
+"sector": "Search/cloud/content platform with AI services",
+"careerUrl": "https://recruit.navercorp.com/rcrt/list.do?sw=%EC%9D%B8%ED%84%B4",
+"locations": "Seoul / South Korea",
+"origin": "R12-2026-09",
+"boards": [],
+"boardStats": null,
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "wrtn-technologies",
+"name": "Wrtn Technologies",
+"sector": "Consumer + enterprise agentic AI / AX",
+"careerUrl": "https://wrtn.career.greetinghr.com/ko/career",
+"locations": "Seoul / South Korea",
+"origin": "R12-2026-09",
+"boards": [],
+"boardStats": null,
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "furiosaai",
+"name": "FuriosaAI",
+"sector": "AI inference accelerator / NPU platform",
+"careerUrl": "https://furiosa.ai/careers",
+"locations": "Seoul HQ; Singapore; US; Europe",
+"origin": "R12-2026-09",
+"boards": [
+{
+"ats": "greenhouse",
+"board": "furiosaai"
+}
+],
+"boardStats": {
+"total": 62,
+"entry": 1,
+"eu": 1,
+"entryEu": 0,
+"observedAt": "2026-11-10"
+},
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "toss",
+"name": "Toss",
+"sector": "Digital financial superapp / bank / payments",
+"careerUrl": "https://toss.im/career/job-detail?job_id=5280151003",
+"locations": "Seoul / South Korea",
+"origin": "R12-2026-09",
+"boards": [],
+"boardStats": null,
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "fano",
+"name": "Fano",
+"sector": "Enterprise speech / language AI",
+"careerUrl": "https://fano.ai/careers/",
+"locations": "Hong Kong; Singapore; Asia",
+"origin": "R12-2026-09",
+"boards": [],
+"boardStats": null,
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "lalamove",
+"name": "Lalamove",
+"sector": "On-demand logistics marketplace / delivery technology",
+"careerUrl": "https://www.lalamove.com/careers",
+"locations": "Hong Kong HQ; Asia; EMEA; LatAm",
+"origin": "R12-2026-09",
+"boards": [
+{
+"ats": "lever",
+"board": "lalamove"
+}
+],
+"boardStats": {
+"total": 138,
+"entry": 5,
+"eu": 4,
+"entryEu": 0,
+"observedAt": "2026-11-10"
+},
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "sleekflow",
+"name": "SleekFlow",
+"sector": "Conversational AI / omnichannel customer-engagement SaaS",
+"careerUrl": "https://sleekflow.io/career",
+"locations": "Hong Kong HQ; Singapore HQ; UAE; Southeast Asia",
+"origin": "R12-2026-09",
+"boards": [],
+"boardStats": null,
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "hong-kong-science-and-technology-parks--hkstp",
+"name": "Hong Kong Science and Technology Parks (HKSTP)",
+"sector": "Deep-tech ecosystem / innovation platform",
+"careerUrl": "https://careers.hkstp.org/go/LATEST-JOB/7846910/?q=&sortColumn=sort_facility&sortDirection=desc",
+"locations": "Hong Kong",
+"origin": "R12-2026-09",
+"boards": [],
+"boardStats": null,
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "inception--g42",
+"name": "Inception (G42)",
+"sector": "Enterprise / government AI products and transformation",
+"careerUrl": "https://jobs.g42.ai/Inception42/job/Abu-Dhabi-Product-Manager-Abu/733445922/",
+"locations": "Abu Dhabi, UAE",
+"origin": "R12-2026-09",
+"boards": [],
+"boardStats": null,
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "presight",
+"name": "Presight",
+"sector": "Big-data analytics / GenAI decision-intelligence platform",
+"careerUrl": "https://careers.g42.ai/presight/global/en",
+"locations": "Abu Dhabi, UAE; international",
+"origin": "R12-2026-09",
+"boards": [],
+"boardStats": null,
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "core42",
+"name": "Core42",
+"sector": "Sovereign cloud / AI infrastructure and services",
+"careerUrl": "https://careers.g42.ai/core42/global/en",
+"locations": "Abu Dhabi, UAE; global",
+"origin": "R12-2026-09",
+"boards": [],
+"boardStats": null,
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "property-finder",
+"name": "Property Finder",
+"sector": "MENA property marketplace / AI-enabled search",
+"careerUrl": "https://www.propertyfinder.com/careers/open-roles/",
+"locations": "Dubai, UAE; MENA",
+"origin": "R12-2026-09",
+"boards": [],
+"boardStats": null,
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "tabby",
+"name": "Tabby",
+"sector": "BNPL / personal finance platform",
+"careerUrl": "https://tabby.ai/en-AE/careers",
+"locations": "Dubai, UAE; Riyadh, Saudi Arabia; Cairo; Europe hubs",
+"origin": "R12-2026-09",
+"boards": [],
+"boardStats": null,
+"programs": [],
+"note": "Procede de una investigación de septiembre de 2026. No prueba que tenga vacantes hoy."
+},
+{
+"id": "meta",
+"name": "Meta",
+"sector": "Tecnología global",
+"careerUrl": "https://www.metacareers.com/",
+"locations": "",
+"origin": "orden-2026-11-10",
+"boards": [],
+"boardStats": null,
+"programs": [],
+"note": ""
+},
+{
+"id": "apple",
+"name": "Apple",
+"sector": "Tecnología global",
+"careerUrl": "https://jobs.apple.com/",
+"locations": "",
+"origin": "orden-2026-11-10",
+"boards": [],
+"boardStats": null,
+"programs": [
+{
+"name": "Estudiantes",
+"url": "https://www.apple.com/careers/us/students.html",
+"observedAt": "2026-11-10"
+}
+],
+"note": ""
+},
+{
+"id": "fever",
+"name": "Fever",
+"sector": "Entretenimiento y tecnología",
+"careerUrl": "https://feverup.com/careers",
+"locations": "Madrid; global",
+"origin": "worker-2026-11-10",
+"boards": [
+{
+"ats": "greenhouse",
+"board": "feverup"
+}
+],
+"boardStats": null,
+"programs": [],
+"note": ""
+},
+{
+"id": "datadog",
+"name": "Datadog",
+"sector": "Observabilidad y software",
+"careerUrl": "https://careers.datadoghq.com/",
+"locations": "Global",
+"origin": "worker-2026-11-10",
+"boards": [
+{
+"ats": "greenhouse",
+"board": "datadog"
+}
+],
+"boardStats": null,
+"programs": [],
+"note": ""
+}
+]

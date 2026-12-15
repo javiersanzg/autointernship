@@ -1,0 +1,556 @@
+rules_version = '2';
+
+// Autointernship security rules. Deny by default; every permission is decided here, never in the UI.
+// Invariants (M01 section D, Plan v6 section 4.2):
+//  - every document has an immutable owner; a grantee can never change ownership, grants or bookkeeping;
+//  - pursuits, profiles and private data are never shareable;
+//  - grants are per object, non transitive, revocable; VIEW < PROPOSE < EDIT < ADMIN (provisional);
+//  - every create or update of a versioned entity bumps its version by exactly one (compare-and-set)
+//    and must write its audit event in the same batch, or the whole write is refused.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // A Google account is not enough: the owner grants this claim with server credentials (src/nightly/members.js).
+    function signedIn() { return request.auth != null && request.auth.token.member == true; }
+    function me() { return request.auth.uid; }
+    function d() { return request.resource.data; }
+    function changed() { return request.resource.data.diff(resource.data).affectedKeys(); }
+
+    function rank(p) {
+      return p == 'VIEW' ? 1 : (p == 'PROPOSE' ? 2 : (p == 'EDIT' ? 3 : (p == 'ADMIN' ? 4 : 0)));
+    }
+    function shareable(t) { return t in ['company', 'opportunity', 'research']; }
+    function collectionOf(t) {
+      return t == 'company' ? 'companies' : (t == 'opportunity' ? 'opportunities' : 'research');
+    }
+    function editable(t) {
+      return t == 'company' ? ['description', 'sectors', 'sharedNotes', 'sourceUrl']
+        : (t == 'opportunity' ? ['title', 'url', 'location', 'requirements', 'deadline', 'openState', 'lastVerifiedAt', 'sharedNotes']
+        : ['summary', 'scope', 'restrictions', 'sharedNotes']);
+    }
+    function gpath(t, oid, who) {
+      return /databases/$(database)/documents/grants/$(t + '__' + oid + '__' + who);
+    }
+    // Rank of the caller's active grant on an object, 0 when none or revoked.
+    function grantRank(t, oid) {
+      return signedIn() && exists(gpath(t, oid, me())) && get(gpath(t, oid, me())).data.revoked == false
+        ? rank(get(gpath(t, oid, me())).data.permission) : 0;
+    }
+    function objOwner(t, oid) {
+      return get(/databases/$(database)/documents/$(collectionOf(t))/$(oid)).data.ownerUid;
+    }
+
+    function evPath(t, id, v) {
+      return /databases/$(database)/documents/events/$(t + '__' + id + '__v' + string(v));
+    }
+    // The audit event of this write: same batch (its server time is this request's time), same actor.
+    // Claim events are keyed by research AND claim id, so claims in different research never share history.
+    function audited(t, id) {
+      return existsAfter(evPath(t, id, d().version))
+        && getAfter(evPath(t, id, d().version)).data.actorUid == me()
+        && getAfter(evPath(t, id, d().version)).data.at == request.time;
+    }
+    function createBook(t, id) {
+      return signedIn() && d().ownerUid == me() && d().createdBy == me() && d().updatedBy == me()
+        && d().version == 1 && d().createdAt == request.time && d().updatedAt == request.time
+        && audited(t, id);
+    }
+    function updateBook(t, id) {
+      return signedIn() && d().version == resource.data.version + 1
+        && d().ownerUid == resource.data.ownerUid && d().createdBy == resource.data.createdBy
+        && d().createdAt == resource.data.createdAt
+        && d().updatedBy == me() && d().updatedAt == request.time
+        && audited(t, id);
+    }
+    function bookKeys() { return ['version', 'updatedBy', 'updatedAt']; }
+    function grantEditOnly(t) { return changed().hasOnly(editable(t).concat(bookKeys())); }
+    function canRead(t, id) {
+      return signedIn() && (resource.data.ownerUid == me() || grantRank(t, id) >= 1);
+    }
+    function canUpdate(t, id) {
+      return updateBook(t, id)
+        && (resource.data.ownerUid == me() || (grantRank(t, id) >= 3 && grantEditOnly(t)));
+    }
+    function str(v, max) { return v is string && v.size() <= max; }
+    function webUrl(v) { return v is string && v.size() <= 2000 && (v == '' || v.matches('^https?://[^\\s]+$')); }
+    function tsOrNull(v) { return v == null || v is timestamp; }
+
+    // ---------- profiles: owner only, never shared ----------
+    match /users/{u} {
+      // The other member reads it only when its owner chose to share it.
+      allow read: if signedIn() && (me() == u || resource.data.get('shareProfile', false) == true);
+      allow create, update: if signedIn() && me() == u && d().uid == u;
+      allow delete: if false;
+    }
+
+    // ---------- directory: the only cross-user data by default, a display name and a colour ----------
+    match /directory/{u} {
+      allow read: if signedIn();
+      allow create, update: if signedIn() && me() == u && d().keys().hasOnly(['displayName', 'color'])
+        && str(d().displayName, 60) && str(d().color, 9);
+      allow delete: if false;
+    }
+
+    // ---------- companies ----------
+    function validCompany() {
+      return d().keys().hasOnly(['ownerUid', 'createdBy', 'updatedBy', 'createdAt', 'updatedAt', 'version',
+          'name', 'domain', 'sectors', 'description', 'sharedNotes', 'sourceUrl', 'verifiedAt', 'archived', 'provenance'])
+        && str(d().name, 200) && d().name.size() > 0 && d().sectors is list
+        && str(d().description, 20000) && str(d().sharedNotes, 20000) && webUrl(d().sourceUrl);
+    }
+    match /companies/{id} {
+      allow get: if canRead('company', id);
+      allow list: if signedIn() && resource.data.ownerUid == me();
+      allow create: if createBook('company', id) && validCompany();
+      allow update: if canUpdate('company', id) && validCompany();
+      allow delete: if false;
+    }
+
+    // ---------- opportunities: carry a minimal company snapshot so sharing never leaks the parent ----------
+    function validOpportunity() {
+      return d().keys().hasOnly(['ownerUid', 'createdBy', 'updatedBy', 'createdAt', 'updatedAt', 'version',
+          'companyId', 'companySnapshot', 'title', 'url', 'location', 'requirements', 'deadline', 'openState',
+          'lastVerifiedAt', 'sourceRef', 'sharedNotes', 'archived', 'provenance'])
+        && str(d().title, 300) && d().title.size() > 0
+        && webUrl(d().url) && str(d().location, 300) && d().requirements is list && str(d().sharedNotes, 20000)
+        && tsOrNull(d().lastVerifiedAt) && (d().deadline == null || d().deadline is string || d().deadline is timestamp)
+        && d().openState in ['OPEN_OBSERVED', 'NOT_SEEN_LATELY', 'CLOSED_CONFIRMED', 'UNKNOWN']
+        && d().companySnapshot is map && d().companySnapshot.keys().hasOnly(['name', 'domain']);
+    }
+    function companyReadable(cid) {
+      return cid == null
+        || get(/databases/$(database)/documents/companies/$(cid)).data.ownerUid == me()
+        || grantRank('company', cid) >= 1;
+    }
+    match /opportunities/{id} {
+      allow get: if canRead('opportunity', id);
+      allow list: if signedIn() && resource.data.ownerUid == me();
+      allow create: if createBook('opportunity', id) && validOpportunity() && companyReadable(d().companyId);
+      allow update: if canUpdate('opportunity', id) && validOpportunity()
+        && d().companyId == resource.data.companyId;
+      allow delete: if false;
+    }
+
+    // ---------- research and its claims ----------
+    function validResearch() {
+      return d().keys().hasOnly(['ownerUid', 'createdBy', 'updatedBy', 'createdAt', 'updatedAt', 'version',
+          'title', 'summary', 'authorUid', 'authorLabel', 'sourceDate', 'sources', 'originalText', 'originalSha256',
+          'scope', 'restrictions', 'reviewStatus', 'sharedNotes', 'archived', 'importedFrom'])
+        && str(d().title, 300) && d().title.size() > 0 && d().sources is list && str(d().originalText, 200000)
+        && str(d().summary, 20000) && str(d().scope, 2000) && str(d().restrictions, 2000) && str(d().sharedNotes, 20000);
+    }
+    match /research/{rid} {
+      allow get: if canRead('research', rid);
+      allow list: if signedIn() && resource.data.ownerUid == me();
+      allow create: if createBook('research', rid) && validResearch() && d().authorUid == me();
+      allow update: if canUpdate('research', rid) && validResearch()
+        && d().authorUid == resource.data.authorUid && d().originalText == resource.data.originalText
+        && d().originalSha256 == resource.data.originalSha256;
+      allow delete: if false;
+
+      match /claims/{cid} {
+        function rOwner() { return get(/databases/$(database)/documents/research/$(rid)).data.ownerUid; }
+        function rRank() { return grantRank('research', rid); }
+        function isReviewer() { return signedIn() && (rOwner() == me() || rRank() >= 4); }
+        function validClaim() {
+          return d().keys().hasOnly(['ownerUid', 'createdBy', 'updatedBy', 'createdAt', 'updatedAt', 'version',
+              'researchId', 'text', 'provenance', 'contributedBy', 'evidenceFor', 'evidenceAgainst', 'scope',
+              'status', 'justification', 'reviewerUid', 'reviewedAt', 'needsReview', 'supersedes', 'supersededBy'])
+            && str(d().text, 4000) && d().text.size() > 0 && d().evidenceFor is list && d().evidenceAgainst is list
+            && d().status in ['CONTRIBUTED', 'UNDER_REVIEW', 'SUPPORTED', 'CONTESTED', 'REFUTED', 'INSUFFICIENT_EVIDENCE', 'SUPERSEDED'];
+        }
+        function claimUpdateBook() {
+          return signedIn() && d().version == resource.data.version + 1
+            && d().ownerUid == resource.data.ownerUid && d().createdBy == resource.data.createdBy
+            && d().contributedBy == resource.data.contributedBy && d().text == resource.data.text
+            && d().provenance == resource.data.provenance && d().researchId == resource.data.researchId
+            && d().updatedBy == me() && d().updatedAt == request.time && audited('claim', rid + '__' + cid);
+        }
+        // A human review changes the state, always with a justification; SUPPORTED also needs scope and sources.
+        function reviewUpdate() {
+          return isReviewer() && resource.data.status != 'SUPERSEDED'
+            && changed().hasOnly(['status', 'justification', 'reviewerUid', 'reviewedAt', 'needsReview', 'scope', 'evidenceFor'].concat(bookKeys()))
+            && changed().hasAll(['justification'])
+            && d().status != 'SUPERSEDED' && d().status != 'CONTRIBUTED'
+            && str(d().justification, 4000) && d().justification.size() >= 10
+            && d().reviewerUid == me() && d().reviewedAt == request.time && d().needsReview == false
+            && (d().status != 'SUPPORTED' || (d().scope.size() > 0 && d().evidenceFor.size() > 0));
+        }
+        // Counter-evidence is appended, never replaces, and never changes the state: it flags a review.
+        function counterEvidenceUpdate() {
+          return signedIn() && (rOwner() == me() || rRank() >= 2) && resource.data.status != 'SUPERSEDED'
+            && changed().hasOnly(['evidenceAgainst', 'needsReview'].concat(bookKeys()))
+            && d().needsReview == true
+            && d().evidenceAgainst.size() == resource.data.evidenceAgainst.size() + 1
+            // the rules engine fails on an empty slice [0:0], so the prefix check only runs when there is a prefix
+            && (resource.data.evidenceAgainst.size() == 0
+              || d().evidenceAgainst[0:resource.data.evidenceAgainst.size()] == resource.data.evidenceAgainst);
+        }
+        // Accepting a correction: a new claim exists and the old one becomes SUPERSEDED, pointing to it.
+        function supersedeUpdate() {
+          return isReviewer() && resource.data.status != 'SUPERSEDED'
+            && changed().hasOnly(['status', 'supersededBy', 'justification', 'reviewerUid', 'reviewedAt'].concat(bookKeys()))
+            && changed().hasAll(['justification']) && str(d().justification, 4000) && d().justification.size() >= 10
+            && d().status == 'SUPERSEDED' && d().reviewerUid == me() && d().reviewedAt == request.time
+            && existsAfter(/databases/$(database)/documents/research/$(rid)/claims/$(d().supersededBy))
+            && getAfter(/databases/$(database)/documents/research/$(rid)/claims/$(d().supersededBy)).data.supersedes == cid;
+        }
+        allow read: if signedIn() && (rOwner() == me() || rRank() >= 1);
+        allow create: if signedIn() && validClaim() && (rOwner() == me() || rRank() >= 3)
+          && d().ownerUid == rOwner() && d().researchId == rid && d().contributedBy == me()
+          && d().createdBy == me() && d().updatedBy == me() && d().version == 1
+          && d().createdAt == request.time && d().updatedAt == request.time
+          && d().status == 'CONTRIBUTED' && d().reviewerUid == null && d().needsReview == false
+          && d().justification == '' && d().reviewedAt == null && d().supersededBy == null
+          && d().evidenceAgainst.size() == 0 && audited('claim', rid + '__' + cid);
+        allow update: if validClaim() && claimUpdateBook()
+          && (reviewUpdate() || counterEvidenceUpdate() || supersedeUpdate());
+        allow delete: if false;
+      }
+    }
+
+    // ---------- pursuits: one user's private process, never shareable ----------
+    function validPursuit() {
+      return d().keys().hasOnly(['ownerUid', 'createdBy', 'updatedBy', 'createdAt', 'updatedAt', 'version',
+          'opportunityId', 'opportunitySnapshot', 'status', 'priority', 'nextAction', 'nextActionAt', 'notes',
+          'attemptKey', 'outcome', 'archived'])
+        && d().status in ['CONSIDERING', 'PREPARING', 'AWAITING_APPROVAL', 'SUBMISSION_ATTEMPTED', 'UNCERTAIN',
+          'APPLIED_CONFIRMED', 'INTERVIEWING', 'OFFER', 'REJECTED', 'WITHDRAWN', 'CLOSED']
+        && str(d().notes, 20000);
+    }
+    match /pursuits/{id} {
+      allow read: if signedIn() && resource.data.ownerUid == me();
+      allow create: if createBook('pursuit', id) && validPursuit();
+      allow update: if signedIn() && resource.data.ownerUid == me() && updateBook('pursuit', id)
+        && validPursuit() && d().opportunityId == resource.data.opportunityId;
+      allow delete: if false;
+    }
+
+    // ---------- grants ----------
+    function validGrant() {
+      return d().keys().hasOnly(['objectType', 'objectId', 'ownerUid', 'recipientUid', 'permission', 'revoked',
+          'grantedBy', 'grantedAt', 'revokedBy', 'revokedAt'])
+        && d().permission in ['VIEW', 'PROPOSE', 'EDIT', 'ADMIN'];
+    }
+    match /grants/{gid} {
+      allow get: if signedIn() && (resource.data.recipientUid == me() || resource.data.ownerUid == me()
+        || resource.data.grantedBy == me() || grantRank(resource.data.objectType, resource.data.objectId) >= 4);
+      allow list: if signedIn() && (resource.data.recipientUid == me() || resource.data.ownerUid == me());
+      allow create: if signedIn() && validGrant() && shareable(d().objectType)
+        && gid == d().objectType + '__' + d().objectId + '__' + d().recipientUid
+        && d().ownerUid == objOwner(d().objectType, d().objectId)
+        && d().recipientUid != me() && d().recipientUid != d().ownerUid
+        && d().revoked == false && d().grantedBy == me() && d().grantedAt == request.time
+        && d().revokedBy == null && d().revokedAt == null
+        && (d().ownerUid == me() || (grantRank(d().objectType, d().objectId) >= 4 && d().permission != 'ADMIN'));
+      allow update: if signedIn() && validGrant()
+        && d().objectType == resource.data.objectType && d().objectId == resource.data.objectId
+        && d().ownerUid == resource.data.ownerUid && d().recipientUid == resource.data.recipientUid
+        && (
+          // revoke: owner, or an ADMIN grantee for non-ADMIN grants
+          (changed().hasOnly(['revoked', 'revokedBy', 'revokedAt'])
+            && resource.data.revoked == false && d().revoked == true
+            && d().revokedBy == me() && d().revokedAt == request.time
+            && (resource.data.ownerUid == me()
+              || (grantRank(resource.data.objectType, resource.data.objectId) >= 4 && resource.data.permission != 'ADMIN')))
+          ||
+          // re-grant or change level: owner only
+          (resource.data.ownerUid == me()
+            && changed().hasOnly(['permission', 'revoked', 'revokedBy', 'revokedAt', 'grantedBy', 'grantedAt'])
+            && d().revoked == false && d().grantedBy == me() && d().grantedAt == request.time
+            && d().revokedBy == null && d().revokedAt == null)
+        );
+      allow delete: if false;
+    }
+
+    // ---------- proposals: PROPOSE changes nothing until the owner (or an ADMIN) accepts ----------
+    match /proposals/{pid} {
+      function pRank() { return grantRank(resource.data.objectType, resource.data.objectId); }
+      allow get: if signedIn() && (resource.data.authorUid == me() || resource.data.objectOwnerUid == me() || pRank() >= 4);
+      allow list: if signedIn() && (resource.data.authorUid == me() || resource.data.objectOwnerUid == me());
+      allow create: if signedIn() && shareable(d().objectType)
+        && d().keys().hasOnly(['objectType', 'objectId', 'objectOwnerUid', 'authorUid', 'changes', 'reason', 'sources',
+            'status', 'createdAt', 'decidedBy', 'decidedAt', 'decisionNote', 'baseVersion'])
+        && d().baseVersion == get(/databases/$(database)/documents/$(collectionOf(d().objectType))/$(d().objectId)).data.version
+        && d().authorUid == me() && d().status == 'PENDING' && d().createdAt == request.time
+        && d().decidedBy == null && d().decidedAt == null
+        && d().objectOwnerUid == objOwner(d().objectType, d().objectId) && d().objectOwnerUid != me()
+        && grantRank(d().objectType, d().objectId) >= 2
+        && d().changes is map && d().changes.keys().size() > 0
+        && d().changes.keys().hasOnly(editable(d().objectType))
+        && str(d().reason, 4000);
+      allow update: if signedIn() && resource.data.status == 'PENDING' && (
+          (resource.data.authorUid == me() && changed().hasOnly(['status', 'decidedAt'])
+            && d().status == 'WITHDRAWN' && d().decidedAt == request.time)
+          ||
+          ((resource.data.objectOwnerUid == me() || pRank() >= 4) && resource.data.authorUid != me()
+            && changed().hasOnly(['status', 'decidedBy', 'decidedAt', 'decisionNote'])
+            && d().status in ['ACCEPTED', 'REJECTED'] && d().decidedBy == me() && d().decidedAt == request.time)
+        );
+      allow delete: if false;
+    }
+
+    // ---------- nightly work: everything below is written by the server worker only ----------
+    // Shared by construction, and free of anything about a person: run status (counts and codes) and public postings.
+    match /nightlyRuns/{d} { allow read: if signedIn(); allow write: if false; }
+    match /postings/{id} { allow read: if signedIn(); allow write: if false; }
+    // One user's results. No grant path exists for any of these.
+    match /digests/{id} { allow read: if signedIn() && resource.data.ownerUid == me(); allow write: if false; }
+    match /matches/{id} { allow read: if signedIn() && resource.data.ownerUid == me(); allow write: if false; }
+    match /attempts/{id} { allow read: if signedIn() && resource.data.ownerUid == me(); allow write: if false; }
+    match /mailStates/{id} { allow read: if signedIn() && resource.data.ownerUid == me(); allow write: if false; }
+    // The interview preparation note of one of his applications, written by the local job only.
+    match /interviewNotes/{id} { allow read: if signedIn() && resource.data.ownerUid == me(); allow write: if false; }
+
+    // ---------- the shared catalogue and what each person does with it ----------
+    function access(u) { return get(/databases/$(database)/documents/memberAccess/$(u)).data; }
+    function hasAi() {
+      return signedIn() && exists(/databases/$(database)/documents/memberAccess/$(me())) && access(me()).ai == true;
+    }
+    function isAdmin() {
+      return signedIn() && exists(/databases/$(database)/documents/memberAccess/$(me())) && access(me()).admin == true;
+    }
+    // Derived from public postings, written by the server.
+    match /catalogIndex/{id} { allow read: if signedIn(); allow write: if false; }
+    match /catalogLogos/{id} { allow read: if signedIn(); allow write: if false; }
+    match /catalogCompanies/{id} { allow read: if signedIn(); allow write: if false; }
+    // An analysis holds only public text, but which postings have one reveals what the AI user's profile selected.
+    match /analyses/{id} { allow read: if hasAi(); allow write: if false; }
+    match /userIndex/{u} { allow read: if signedIn() && me() == u; allow write: if false; }
+
+    // Access and invitations are decided by the server. Each person can read their own line, the owner all of them.
+    match /memberAccess/{u} { allow get: if signedIn() && (me() == u || isAdmin()); allow list: if isAdmin(); allow write: if false; }
+    match /invitations/{id} { allow read: if isAdmin(); allow write: if false; }
+    match /costMonths/{id} { allow read: if isAdmin(); allow write: if false; }
+    match /sourceRuns/{id} { allow read: if isAdmin(); allow write: if false; }
+    match /sourceCandidates/{id} { allow read: if isAdmin(); allow write: if false; }
+    // What each company probe found. Written by the server only.
+    match /companyProbes/{id} { allow read: if isAdmin(); allow write: if false; }
+
+    // «Buscar empresa»: a member queues a search of a company in their own name; only the server moves it (SEARCHING,
+    // FOUND, ANALYSED, FAILED, RETRY_TONIGHT) and only its owner reads it. (src/lib/company-slug.js searchId). He may
+    // read his own id before it exists (to know whether he has it already), and ask again for one that ended: status
+    // back to QUEUED and requestedAt at the server time, nothing else, and never while it is QUEUED or SEARCHING.
+    match /companySearches/{id} {
+      function mySearchId() { return id.matches(me() + '_[a-z0-9][a-z0-9-]{0,61}[a-z0-9]'); }
+      allow read: if signedIn() && (resource == null ? mySearchId() : resource.data.ownerUid == me());
+      allow create: if signedIn() && mySearchId() && d().keys().hasOnly(['ownerUid', 'company', 'status', 'createdAt'])
+        && d().ownerUid == me() && d().company is string && d().company.size() >= 2 && d().company.size() <= 120
+        && d().status == 'QUEUED' && d().createdAt == request.time;
+      allow update: if signedIn() && resource.data.ownerUid == me() && !(resource.data.status in ['QUEUED', 'SEARCHING'])
+        && changed().hasOnly(['status', 'requestedAt']) && d().status == 'QUEUED' && d().requestedAt == request.time;
+      allow delete: if false;
+    }
+
+    // An offer added by either person is visible to both. Only its author can change it, and it is archived, never
+    // erased. systemCheck is what the night found at the offer's URL. Only the server writes it: a client never adds
+    // one, and an edit by the author keeps it exactly as it is or drops it (the web archives with a full write of its
+    // fields).
+    function validShared() {
+      return d().keys().hasOnly(['ownerUid', 'title', 'company', 'url', 'location', 'note', 'createdAt', 'updatedAt', 'archived', 'systemCheck'])
+        && str(d().title, 300) && d().title.size() > 0 && str(d().company, 200) && d().company.size() > 0
+        && webUrl(d().url) && str(d().location, 300) && str(d().note, 4000) && d().archived is bool;
+    }
+    match /sharedOffers/{id} {
+      allow read: if signedIn();
+      allow create: if signedIn() && validShared() && d().ownerUid == me() && d().createdAt == request.time && d().updatedAt == request.time && d().archived == false
+        && !('systemCheck' in d());
+      allow update: if signedIn() && validShared() && resource.data.ownerUid == me() && d().ownerUid == me()
+        && d().createdAt == resource.data.createdAt && d().updatedAt == request.time
+        && (!('systemCheck' in d()) || ('systemCheck' in resource.data && d().systemCheck == resource.data.systemCheck));
+      allow delete: if false;
+    }
+
+    // Application drafts and CV files have one reader: their owner. No grant path exists for them.
+    function validDraft() {
+      return d().keys().hasOnly(['ownerUid', 'postingId', 'title', 'company', 'answers', 'letter', 'status', 'factsChecked', 'updatedAt'])
+        && str(d().title, 300) && str(d().company, 200) && d().answers is list && d().answers.size() <= 40 && str(d().letter, 20000)
+        && d().status in ['DRAFT', 'REVIEWED', 'READY', 'SENT_MANUALLY'] && d().factsChecked is bool && d().updatedAt == request.time;
+    }
+    match /drafts/{id} {
+      allow read, delete: if signedIn() && resource.data.ownerUid == me();
+      allow create: if signedIn() && validDraft() && d().ownerUid == me();
+      allow update: if signedIn() && validDraft() && resource.data.ownerUid == me() && d().ownerUid == me();
+    }
+    // Interview practice sessions. Written only by the server (interviewPractice, with the owner's AI and budget); the owner reads.
+    match /practice/{id} {
+      allow read: if signedIn() && resource.data.ownerUid == me();
+      allow write: if false;
+    }
+    match /cvFiles/{id} {
+      allow read, delete: if signedIn() && resource.data.ownerUid == me();
+      allow create: if signedIn() && d().keys().hasOnly(['ownerUid', 'name', 'mime', 'dataBase64'])
+        && d().ownerUid == me() && str(d().name, 200) && d().mime == 'application/pdf' && str(d().dataBase64, 950000);
+      allow update: if false;
+    }
+
+    // A proposal prepared by the server from the system a member used before. Only they read it; only they apply or discard it.
+    match /imports/{u} { allow read, delete: if signedIn() && me() == u; allow create, update: if false; }
+
+    // Files of any kind, in chunks. Private to the owner unless the owner shares them with the other member.
+    match /files/{id} {
+      allow read: if signedIn() && (resource.data.ownerUid == me() || resource.data.shared == true);
+      allow create: if signedIn() && d().ownerUid == me()
+        && d().keys().hasOnly(['ownerUid', 'name', 'mime', 'size', 'sha256', 'chunks', 'shared', 'note', 'createdAt'])
+        && str(d().name, 200) && d().name.size() > 0 && str(d().mime, 100) && str(d().sha256, 64)
+        && d().size is int && d().size >= 0 && d().size <= 26214400 && d().chunks is int && d().chunks >= 1 && d().chunks <= 40
+        && d().shared is bool && str(d().note, 2000) && d().createdAt == request.time;
+      allow update: if signedIn() && resource.data.ownerUid == me() && changed().hasOnly(['shared', 'note'])
+        && d().shared is bool && str(d().note, 2000);
+      allow delete: if signedIn() && resource.data.ownerUid == me();
+      match /chunks/{n} {
+        function fileOf() { return get(/databases/$(database)/documents/files/$(id)).data; }
+        allow read: if signedIn() && (fileOf().ownerUid == me() || fileOf().shared == true);
+        allow create: if signedIn() && fileOf().ownerUid == me() && d().keys().hasOnly(['data']) && str(d().data, 950000);
+        allow update: if false;
+        allow delete: if signedIn() && fileOf().ownerUid == me();
+      }
+    }
+
+    // ---------- what the owner gives the worker ----------
+    match /userConfigs/{u} {
+      allow read: if signedIn() && me() == u;
+      allow create, update: if signedIn() && me() == u && d().uid == u
+        && d().keys().hasOnly(['uid', 'enabled', 'paused', 'sources', 'maxPrepare'])
+        && d().enabled is bool && d().paused is bool && d().sources is list && d().sources.size() <= 20
+        // a member's own per-pass limit, 0 to 200; spend stays under the budget caps
+        && (!('maxPrepare' in d()) || (d().maxPrepare is int && d().maxPrepare >= 0 && d().maxPrepare <= 200));
+      allow delete: if false;
+    }
+    match /approvedProfiles/{u} {
+      allow read: if signedIn() && me() == u;
+      allow create, update: if signedIn() && me() == u && d().uid == u && d().approved is bool;
+      allow delete: if false;
+    }
+    match /cvs/{id} {
+      allow read: if signedIn() && resource.data.ownerUid == me();
+      allow create: if signedIn() && d().ownerUid == me() && d().approved is bool;
+      allow update: if signedIn() && resource.data.ownerUid == me() && d().ownerUid == me() && d().approved is bool;
+      allow delete: if false;
+    }
+    // Approving is recording a decision about one exact preview of one's own attempt; it sends nothing. "Prepárala":
+    // the person marks one of his own offers for the night to prepare. Only his own, only these fields, and the id
+    // names the offer, so a mark cannot point anywhere else.
+    match /prepareMarks/{id} {
+      allow read: if signedIn() && resource.data.ownerUid == me();
+      allow create: if signedIn() && d().keys().hasOnly(['ownerUid', 'postingKey', 'at'])
+        && d().ownerUid == me() && d().postingKey is string && d().postingKey.size() <= 300
+        && id == me() + '_' + d().postingKey.replace('[^A-Za-z0-9_-]', '_') && d().at == request.time;
+      allow delete: if signedIn() && resource.data.ownerUid == me();
+      allow update: if false;
+    }
+    match /approvals/{key} {
+      function attemptPath() { return /databases/$(database)/documents/attempts/$(key); }
+      allow read: if signedIn() && resource.data.ownerUid == me();
+      allow create: if signedIn() && d().keys().hasOnly(['ownerUid', 'attemptKey', 'hash', 'at'])
+        && d().ownerUid == me() && d().attemptKey == key && d().at == request.time
+        && exists(attemptPath()) && get(attemptPath()).data.ownerUid == me()
+        && get(attemptPath()).data.state == 'AWAITING_APPROVAL'
+        && get(attemptPath()).data.previewHash == d().hash
+        // no yes for automatic sending while he is sending it himself in the assisted window
+        && !(exists(/databases/$(database)/documents/assistRequests/$(key))
+             && (get(/databases/$(database)/documents/assistRequests/$(key)).data.get('status', 'REQUESTED') in ['REQUESTED', 'OPEN', 'PRESSED', 'BLOCKED_BY_PORTAL']
+                 || get(/databases/$(database)/documents/assistRequests/$(key)).data.get('answer', null) == 'SENT'))
+        && !(existsAfter(/databases/$(database)/documents/assistRequests/$(key))
+             && (getAfter(/databases/$(database)/documents/assistRequests/$(key)).data.get('status', 'REQUESTED') in ['REQUESTED', 'OPEN', 'PRESSED', 'BLOCKED_BY_PORTAL']
+                 || getAfter(/databases/$(database)/documents/assistRequests/$(key)).data.get('answer', null) == 'SENT'));
+      // «Retirar mi sí»: the owner withdraws his own yes only while its attempt is not submitted: it still awaits
+      // approval, no submission was counted and its one click was never spent. After that the yes is the record.
+      allow delete: if signedIn() && resource.data.ownerUid == me()
+        && exists(attemptPath()) && get(attemptPath()).data.ownerUid == me()
+        && get(attemptPath()).data.state == 'AWAITING_APPROVAL'
+        && get(attemptPath()).data.get('submissions', 0) == 0
+        && get(attemptPath()).data.get('clicked', false) == false
+        && !exists(/databases/$(database)/documents/submissions/$(key))
+        && (resource.data.get('by', null) != 'policy' || existsAfter(/databases/$(database)/documents/approvalWithdrawals/$(key)));
+      allow update: if false;
+    }
+    // «Retirar mi sí» leaves this record: the trusted job never writes a policy approval for that attempt again, and
+    // the sender never takes a policy one after it. Only he writes it, once, for his own attempt, at the server's
+    // time; nobody changes or deletes it. His own new yes stays possible.
+    match /approvalWithdrawals/{key} {
+      allow read: if signedIn() && resource.data.ownerUid == me();
+      allow create: if signedIn() && d().keys().hasOnly(['ownerUid', 'attemptKey', 'at'])
+        && d().ownerUid == me() && d().attemptKey == key && d().at == request.time
+        && exists(/databases/$(database)/documents/attempts/$(key))
+        && get(/databases/$(database)/documents/attempts/$(key)).data.ownerUid == me();
+      allow update, delete: if false;
+    }
+    // The sending control. The server writes it; its owner (the uid the scheduled task sends for) reads it and makes
+    // exactly two decisions from the app: pause or resume (`paused` alone), and confirm the pilot (PILOT_DONE ->
+    // SCALE with pilotConfirmedAt at the server's time). No client creates or deletes it, and none raises a cap, the
+    // pilot size or the pilot count, or moves the state any other way. nightlyControl/nightly keeps no client rule.
+    match /nightlyControl/sending {
+      function sendingOwner() { return signedIn() && resource.data.ownerUid == me(); }
+      function pauseOnly() { return changed().hasOnly(['paused']) && d().paused is bool; }
+      function confirmPilot() {
+        return changed().hasOnly(['state', 'pilotConfirmedAt']) && resource.data.state == 'PILOT_DONE'
+          && d().state == 'SCALE' && d().pilotConfirmedAt == request.time;
+      }
+      allow get: if sendingOwner();
+      allow update: if sendingOwner() && d().ownerUid == me() && (pauseOnly() || confirmPilot());
+      allow list, create, delete: if false;
+    }
+    // The assisted window: he asks his own computer to open one of his applications filled, and sends it himself. The
+    // id is the attempt's key. He may ask only for his own attempt, while it is not sent nor being sent, has no yes
+    // for automatic sending (approvals) and no submission record: one application is never sent by both ways. The
+    // server writes the session's status. He may answer «la envié / no la envié» only once the window is over
+    // (PRESSED or ABANDONED), and he may delete a request that is not open on his screen, to ask again.
+    match /assistRequests/{key} {
+      function aPath() { return /databases/$(database)/documents/attempts/$(key); }
+      allow read: if signedIn() && resource.data.ownerUid == me();
+      function approvalPath() { return /databases/$(database)/documents/approvals/$(key); }
+      function freshRequest() {
+        return signedIn() && d().keys().hasOnly(['ownerUid', 'attemptKey', 'at'])
+        && d().ownerUid == me() && d().attemptKey == key && d().at == request.time
+        && exists(aPath()) && get(aPath()).data.ownerUid == me()
+        && get(aPath()).data.state in ['PREPARED', 'FILLED', 'AWAITING_APPROVAL', 'FAILED']
+        && !existsAfter(approvalPath())
+        && !exists(/databases/$(database)/documents/submissions/$(key));
+      }
+      allow create: if freshRequest();
+      allow update: if freshRequest() && resource.data.ownerUid == me()
+        && resource.data.get('status', '') in ['FAILED', 'ABANDONED']
+        && resource.data.get('answer', null) == null && exists(approvalPath());
+      // also after a window closed without a press it saw (ABANDONED), so «Ya la envié» is always possible.
+      allow update: if signedIn() && resource.data.ownerUid == me() && resource.data.get('status', '') in ['PRESSED', 'ABANDONED']
+        && changed().hasOnly(['answer']) && d().answer in ['SENT', 'NOT_SENT'];
+      allow delete: if signedIn() && resource.data.ownerUid == me() && resource.data.get('status', 'REQUESTED') in ['REQUESTED', 'ABANDONED', 'FAILED'];
+    }
+    // One record per real submission, written by the local job's server side only; the owner reads his own.
+    match /submissions/{key} {
+      allow read: if signedIn() && resource.data.ownerUid == me();
+      allow write: if false;
+    }
+    // The daily sending digest: what left today, what waits and why, what was parked. Written by the local job's
+    // server side only; its owner reads it. A policy approval (approvals, `by: 'policy'`) is likewise the trusted
+    // job's alone: a client approval has exactly ownerUid, attemptKey, hash and at, so no client can forge one, and
+    // no client can switch on autoApprove or emailChannel (nightlyControl/sending: pause and pilot confirmation
+    // only).
+    match /sendingDigests/{id} {
+      allow read: if signedIn() && resource.data.ownerUid == me();
+      allow write: if false;
+    }
+
+    // ---------- audit events: append-only, written in the same batch as the change they record ----------
+    function entityPath(t, id, parent) {
+      return t == 'claim'
+        ? /databases/$(database)/documents/research/$(parent)/claims/$(id)
+        : (t == 'pursuit' ? /databases/$(database)/documents/pursuits/$(id)
+        : /databases/$(database)/documents/$(collectionOf(t))/$(id));
+    }
+    match /events/{eid} {
+      allow get: if signedIn() && (resource.data.ownerUid == me() || resource.data.actorUid == me()
+        || (shareable(resource.data.entityType) && grantRank(resource.data.entityType, resource.data.entityId) >= 1));
+      allow list: if signedIn() && (resource.data.ownerUid == me() || resource.data.actorUid == me());
+      allow create: if signedIn()
+        && d().keys().hasOnly(['entityType', 'entityId', 'parentId', 'version', 'actorUid', 'ownerUid', 'op', 'fields', 'at'])
+        && d().entityType in ['company', 'opportunity', 'research', 'pursuit', 'claim']
+        && d().actorUid == me() && d().at == request.time && d().fields is list
+        && eid == d().entityType + '__' + (d().entityType == 'claim' ? d().parentId + '__' : '') + d().entityId + '__v' + string(d().version)
+        && getAfter(entityPath(d().entityType, d().entityId, d().get('parentId', ''))).data.version == d().version
+        && getAfter(entityPath(d().entityType, d().entityId, d().get('parentId', ''))).data.ownerUid == d().ownerUid;
+      allow update, delete: if false;
+    }
+  }
+}

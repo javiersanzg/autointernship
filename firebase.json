@@ -1,0 +1,16 @@
+{
+  "hosting": { "public": "dist", "ignore": ["firebase.json", "**/.*", "**/node_modules/**"], "rewrites": [{ "source": "**", "destination": "/index.html" }] },
+  "functions": { "source": ".", "runtime": "nodejs22", "ignore": ["node_modules", ".git", "research", "test", "test-results", "docs", ".mutants", "*.log", ".env.local", ".env.*", ".local", "client_secret*", "dist", "scripts"] },
+  "firestore": {
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
+  },
+  "emulators": {
+    "auth": { "host": "127.0.0.1", "port": 9219 },
+    "firestore": { "host": "127.0.0.1", "port": 8185, "websocketPort": 9185 },
+    "hub": { "host": "127.0.0.1", "port": 4419 },
+    "logging": { "host": "127.0.0.1", "port": 4519 },
+    "ui": { "enabled": false },
+    "singleProjectMode": true
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "name": "autointernship",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Finds internships every night, judges them against your profile and leaves each application filled in and waiting for your click. Self-hosted on Firebase, with Claude.",
+  "license": "MIT",
+  "author": "Javier Sanz García",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/javiersanzg/autointernship.git"
+  },
+  "type": "module",
+  "main": "functions/index.js",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test:unit": "node --test \"test/unit/**/*.test.js\"",
+    "test:rules": "node scripts/with-emulators.mjs \"node --test --test-concurrency=1 test/rules/*.test.js\"",
+    "test:e2e": "node scripts/with-emulators.mjs \"node scripts/seed-staging.mjs --e2e && node --test --test-concurrency=1 test/e2e/*.test.js\"",
+    "build": "vite build --config vite.config.js",
+    "dev:live": "vite --config vite.config.js",
+    "test:nightly": "node scripts/with-emulators.mjs \"node --test --test-concurrency=1 test/nightly/*.test.js\"",
+    "demo": "node scripts/with-emulators.mjs \"node scripts/seed-staging.mjs && node scripts/nightly-demo.mjs --fresh && vite --config vite.config.js\"",
+    "nightly:demo": "node scripts/with-emulators.mjs \"node scripts/seed-demo.mjs && node scripts/nightly-demo.mjs\"",
+    "test": "npm run test:unit && npm run test:rules && npm run test:nightly",
+    "dev": "node scripts/with-emulators.mjs \"node scripts/seed-staging.mjs && vite --config vite.config.js\"",
+    "start": "node scripts/with-emulators.mjs \"node scripts/seed-staging.mjs && vite --config vite.config.js\""
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "6.0.0",
+    "firebase": "13.1.0",
+    "firebase-tools": "15.34.1",
+    "playwright": "1.58.0",
+    "vite": "8.3.5"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.6.0",
+    "@fontsource-variable/inter": "5.3.0",
+    "firebase-admin": "14.5.0",
+    "firebase-functions": "7.4.0",
+    "lucide": "1.71.0"
+  }
+}

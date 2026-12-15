@@ -1,0 +1,728 @@
+[
+  {
+    "id": "voicemod",
+    "name": "Voicemod",
+    "sector": "Applied AI / audio software (Valencia)",
+    "careerUrl": "https://jobs.ashbyhq.com/voicemod",
+    "locations": "España",
+    "origin": "R-ES-2026-11-13",
+    "boards": [
+      {
+        "ats": "ashby",
+        "board": "voicemod"
+      }
+    ],
+    "boardStats": {
+      "total": 1,
+      "es": 1,
+      "vlc": 0,
+      "observedAt": "2026-11-13"
+    },
+    "programs": [],
+    "note": "Tablero público verificado el 13/11/2026: 1 ofertas, 1 en España. No prueba que haya prácticas abiertas hoy."
+  },
+  {
+    "id": "mercadona-tech",
+    "name": "Mercadona Tech",
+    "sector": "Retail technology (Valencia)",
+    "careerUrl": "https://mercadonatech.teamtailor.com/jobs",
+    "locations": "España: Madrid, Valencia (con ofertas en la Comunitat Valenciana)",
+    "origin": "R-ES-2026-11-13",
+    "boards": [
+      {
+        "ats": "teamtailor",
+        "board": "mercadonatech"
+      }
+    ],
+    "boardStats": {
+      "total": 2,
+      "es": 2,
+      "vlc": 1,
+      "observedAt": "2026-11-13"
+    },
+    "programs": [],
+    "note": "Tablero público verificado el 13/11/2026: 2 ofertas, 2 en España, 1 en la Comunitat Valenciana. No prueba que haya prácticas abiertas hoy."
+  },
+  {
+    "id": "libere",
+    "name": "Líbere Hospitality Group",
+    "sector": "Real estate / proptech (hospitality)",
+    "careerUrl": "https://alliron.teamtailor.com/jobs",
+    "locations": "España: Madrid, Valencia, Sevilla (con ofertas en la Comunitat Valenciana)",
+    "origin": "R-ES-2026-11-13",
+    "boards": [
+      {
+        "ats": "teamtailor",
+        "board": "alliron"
+      }
+    ],
+    "boardStats": {
+      "total": 15,
+      "es": 12,
+      "vlc": 2,
+      "observedAt": "2026-11-13"
+    },
+    "programs": [],
+    "note": "Tablero público verificado el 13/11/2026: 15 ofertas, 12 en España, 2 en la Comunitat Valenciana. No prueba que haya prácticas abiertas hoy."
+  },
+  {
+    "id": "ebury",
+    "name": "Ebury",
+    "sector": "Fintech / payments",
+    "careerUrl": "https://job-boards.greenhouse.io/ebury",
+    "locations": "España: Madrid, Malaga, Valencia (con ofertas en la Comunitat Valenciana)",
+    "origin": "R-ES-2026-11-13",
+    "boards": [
+      {
+        "ats": "greenhouse",
+        "board": "ebury"
+      }
+    ],
+    "boardStats": {
+      "total": 156,
+      "es": 50,
+      "vlc": 8,
+      "observedAt": "2026-11-13"
+    },
+    "programs": [],
+    "note": "Tablero público verificado el 13/11/2026: 156 ofertas, 50 en España, 8 en la Comunitat Valenciana. No prueba que haya prácticas abiertas hoy."
+  },
+  {
+    "id": "byld",
+    "name": "Byld",
+    "sector": "Real estate / proptech",
+    "careerUrl": "https://byld.teamtailor.com/jobs",
+    "locations": "España: Madrid",
+    "origin": "R-ES-2026-11-13",
+    "boards": [
+      {
+        "ats": "teamtailor",
+        "board": "byld"
+      }
+    ],
+    "boardStats": {
+      "total": 4,
+      "es": 4,
+      "vlc": 0,
+      "observedAt": "2026-11-13"
+    },
+    "programs": [],
+    "note": "Tablero público verificado el 13/11/2026: 4 ofertas, 4 en España. No prueba que haya prácticas abiertas hoy."
+  },
+  {
+    "id": "idealista",
+    "name": "idealista",
+    "sector": "Real estate / proptech",
+    "careerUrl": "https://idealista.teamtailor.com/jobs",
+    "locations": "España: Madrid, Barcelona",
+    "origin": "R-ES-2026-11-13",
+    "boards": [
+      {
+        "ats": "teamtailor",
+        "board": "idealista"
+      }
+    ],
+    "boardStats": {
+      "total": 43,
+      "es": 19,
+      "vlc": 0,
+      "observedAt": "2026-11-13"
+    },
+    "programs": [],
+    "note": "Tablero público verificado el 13/11/2026: 43 ofertas, 19 en España. No prueba que haya prácticas abiertas hoy."
+  },
+  {
+    "id": "fotocasa",
+    "name": "Fotocasa (Adevinta)",
+    "sector": "Real estate / proptech",
+    "careerUrl": "https://job-boards.greenhouse.io/fotocasa",
+    "locations": "España: Barcelona",
+    "origin": "R-ES-2026-11-13",
+    "boards": [
+      {
+        "ats": "greenhouse",
+        "board": "fotocasa"
+      }
+    ],
+    "boardStats": {
+      "total": 1,
+      "es": 1,
+      "vlc": 0,
+      "observedAt": "2026-11-13"
+    },
+    "programs": [],
+    "note": "Tablero público verificado el 13/11/2026: 1 ofertas, 1 en España. No prueba que haya prácticas abiertas hoy."
+  },
+  {
+    "id": "smartrental",
+    "name": "SmartRental Group",
+    "sector": "Real estate / proptech",
+    "careerUrl": "https://smartrental.teamtailor.com/jobs",
+    "locations": "España: Madrid, Las palmas",
+    "origin": "R-ES-2026-11-13",
+    "boards": [
+      {
+        "ats": "teamtailor",
+        "board": "smartrental"
+      }
+    ],
+    "boardStats": {
+      "total": 21,
+      "es": 20,
+      "vlc": 0,
+      "observedAt": "2026-11-13"
+    },
+    "programs": [],
+    "note": "Tablero público verificado el 13/11/2026: 21 ofertas, 20 en España. No prueba que haya prácticas abiertas hoy."
+  },
+  {
+    "id": "culmia",
+    "name": "Culmia",
+    "sector": "Real estate / residential development",
+    "careerUrl": "https://culmia.teamtailor.com/jobs",
+    "locations": "España: Madrid",
+    "origin": "R-ES-2026-11-13",
+    "boards": [
+      {
+        "ats": "teamtailor",
+        "board": "culmia"
+      }
+    ],
+    "boardStats": {
+      "total": 1,
+      "es": 1,
+      "vlc": 0,
+      "observedAt": "2026-11-13"
+    },
+    "programs": [],
+    "note": "Tablero público verificado el 13/11/2026: 1 ofertas, 1 en España. No prueba que haya prácticas abiertas hoy."
+  },
+  {
+    "id": "savills",
+    "name": "Savills",
+    "sector": "Real estate services",
+    "careerUrl": "https://savills.teamtailor.com/jobs",
+    "locations": "España: Madrid",
+    "origin": "R-ES-2026-11-13",
+    "boards": [
+      {
+        "ats": "teamtailor",
+        "board": "savills"
+      }
+    ],
+    "boardStats": {
+      "total": 86,
+      "es": 1,
+      "vlc": 0,
+      "observedAt": "2026-11-13"
+    },
+    "programs": [],
+    "note": "Tablero público verificado el 13/11/2026: 86 ofertas, 1 en España. No prueba que haya prácticas abiertas hoy."
+  },
+  {
+    "id": "sacyr",
+    "name": "Sacyr",
+    "sector": "Infrastructure and real estate",
+    "careerUrl": "https://sacyr.teamtailor.com/jobs",
+    "locations": "España: Madrid, Malaga, Barcelona",
+    "origin": "R-ES-2026-11-13",
+    "boards": [
+      {
+        "ats": "teamtailor",
+        "board": "sacyr"
+      }
+    ],
+    "boardStats": {
+      "total": 228,
+      "es": 95,
+      "vlc": 0,
+      "observedAt": "2026-11-13"
+    },
+    "programs": [],
+    "note": "Tablero público verificado el 13/11/2026: 228 ofertas, 95 en España. No prueba que haya prácticas abiertas hoy."
+  },
+  {
+    "id": "amenitiz",
+    "name": "Amenitiz",
+    "sector": "Proptech / hospitality software",
+    "careerUrl": "https://jobs.ashbyhq.com/amenitiz",
+    "locations": "España: Barcelona, Madrid",
+    "origin": "R-ES-2026-11-13",
+    "boards": [
+      {
+        "ats": "ashby",
+        "board": "amenitiz"
+      }
+    ],
+    "boardStats": {
+      "total": 23,
+      "es": 17,
+      "vlc": 0,
+      "observedAt": "2026-11-13"
+    },
+    "programs": [],
+    "note": "Tablero público verificado el 13/11/2026: 23 ofertas, 17 en España. No prueba que haya prácticas abiertas hoy."
+  },
+  {
+    "id": "lodgify",
+    "name": "Lodgify",
+    "sector": "Proptech / vacation rental software",
+    "careerUrl": "https://jobs.lever.co/lodgify",
+    "locations": "España: Barcelona",
+    "origin": "R-ES-2026-11-13",
+    "boards": [
+      {
+        "ats": "lever",
+        "board": "lodgify"
+      }
+    ],
+    "boardStats": {
+      "total": 10,
+      "es": 7,
+      "vlc": 0,
+      "observedAt": "2026-11-13"
+    },
+    "programs": [],
+    "note": "Tablero público verificado el 13/11/2026: 10 ofertas, 7 en España. No prueba que haya prácticas abiertas hoy."
+  },
+  {
+    "id": "holded",
+    "name": "Holded",
+    "sector": "Fintech / business software",
+    "careerUrl": "https://holded.recruitee.com",
+    "locations": "España: Barcelona",
+    "origin": "R-ES-2026-11-13",
+    "boards": [
+      {
+        "ats": "recruitee",
+        "board": "holded"
+      }
+    ],
+    "boardStats": {
+      "total": 8,
+      "es": 8,
+      "vlc": 0,
+      "observedAt": "2026-11-13"
+    },
+    "programs": [],
+    "note": "Tablero público verificado el 13/11/2026: 8 ofertas, 8 en España. No prueba que haya prácticas abiertas hoy."
+  },
+  {
+    "id": "sequra",
+    "name": "SeQura",
+    "sector": "Fintech / payments",
+    "careerUrl": "https://sequra.recruitee.com",
+    "locations": "España: Barcelona",
+    "origin": "R-ES-2026-11-13",
+    "boards": [
+      {
+        "ats": "recruitee",
+        "board": "sequra"
+      }
+    ],
+    "boardStats": {
+      "total": 14,
+      "es": 10,
+      "vlc": 0,
+      "observedAt": "2026-11-13"
+    },
+    "programs": [],
+    "note": "Tablero público verificado el 13/11/2026: 14 ofertas, 10 en España. No prueba que haya prácticas abiertas hoy."
+  },
+  {
+    "id": "pleo",
+    "name": "Pleo",
+    "sector": "Fintech / spend management",
+    "careerUrl": "https://jobs.ashbyhq.com/pleo",
+    "locations": "España: Madrid",
+    "origin": "R-ES-2026-11-13",
+    "boards": [
+      {
+        "ats": "ashby",
+        "board": "pleo"
+      }
+    ],
+    "boardStats": {
+      "total": 35,
+      "es": 1,
+      "vlc": 0,
+      "observedAt": "2026-11-13"
+    },
+    "programs": [],
+    "note": "Tablero público verificado el 13/11/2026: 35 ofertas, 1 en España. No prueba que haya prácticas abiertas hoy."
+  },
+  {
+    "id": "bitpanda",
+    "name": "Bitpanda",
+    "sector": "Fintech / investing",
+    "careerUrl": "https://job-boards.greenhouse.io/bitpanda",
+    "locations": "España: Barcelona",
+    "origin": "R-ES-2026-11-13",
+    "boards": [
+      {
+        "ats": "greenhouse",
+        "board": "bitpanda"
+      }
+    ],
+    "boardStats": {
+      "total": 45,
+      "es": 14,
+      "vlc": 0,
+      "observedAt": "2026-11-13"
+    },
+    "programs": [],
+    "note": "Tablero público verificado el 13/11/2026: 45 ofertas, 14 en España. No prueba que haya prácticas abiertas hoy."
+  },
+  {
+    "id": "abacum",
+    "name": "Abacum",
+    "sector": "Fintech / FP&A software",
+    "careerUrl": "https://jobs.ashbyhq.com/abacum",
+    "locations": "España: Barcelona",
+    "origin": "R-ES-2026-11-13",
+    "boards": [
+      {
+        "ats": "ashby",
+        "board": "abacum"
+      }
+    ],
+    "boardStats": {
+      "total": 12,
+      "es": 2,
+      "vlc": 0,
+      "observedAt": "2026-11-13"
+    },
+    "programs": [],
+    "note": "Tablero público verificado el 13/11/2026: 12 ofertas, 2 en España. No prueba que haya prácticas abiertas hoy."
+  },
+  {
+    "id": "capchase",
+    "name": "Capchase",
+    "sector": "Fintech / financing",
+    "careerUrl": "https://jobs.ashbyhq.com/capchase",
+    "locations": "España",
+    "origin": "R-ES-2026-11-13",
+    "boards": [
+      {
+        "ats": "ashby",
+        "board": "capchase"
+      }
+    ],
+    "boardStats": {
+      "total": 7,
+      "es": 1,
+      "vlc": 0,
+      "observedAt": "2026-11-13"
+    },
+    "programs": [],
+    "note": "Tablero público verificado el 13/11/2026: 7 ofertas, 1 en España. No prueba que haya prácticas abiertas hoy."
+  },
+  {
+    "id": "mundi-ventures",
+    "name": "Mundi Ventures",
+    "sector": "Venture capital",
+    "careerUrl": "https://mundi-ventures.jobs.personio.de",
+    "locations": "España: Madrid",
+    "origin": "R-ES-2026-11-13",
+    "boards": [
+      {
+        "ats": "personio",
+        "board": "mundi-ventures"
+      }
+    ],
+    "boardStats": {
+      "total": 3,
+      "es": 2,
+      "vlc": 0,
+      "observedAt": "2026-11-13"
+    },
+    "programs": [],
+    "note": "Tablero público verificado el 13/11/2026: 3 ofertas, 2 en España. No prueba que haya prácticas abiertas hoy."
+  },
+  {
+    "id": "paradigma-digital",
+    "name": "Paradigma Digital",
+    "sector": "Technology consulting",
+    "careerUrl": "https://paradigmadigital.jobs.personio.de",
+    "locations": "España: Madrid, Barcelona",
+    "origin": "R-ES-2026-11-13",
+    "boards": [
+      {
+        "ats": "personio",
+        "board": "paradigmadigital"
+      }
+    ],
+    "boardStats": {
+      "total": 24,
+      "es": 16,
+      "vlc": 0,
+      "observedAt": "2026-11-13"
+    },
+    "programs": [],
+    "note": "Tablero público verificado el 13/11/2026: 24 ofertas, 16 en España. No prueba que haya prácticas abiertas hoy."
+  },
+  {
+    "id": "rindus",
+    "name": "Rindus",
+    "sector": "Technology consulting",
+    "careerUrl": "https://rindus.jobs.personio.de",
+    "locations": "España: Malaga",
+    "origin": "R-ES-2026-11-13",
+    "boards": [
+      {
+        "ats": "personio",
+        "board": "rindus"
+      }
+    ],
+    "boardStats": {
+      "total": 11,
+      "es": 11,
+      "vlc": 0,
+      "observedAt": "2026-11-13"
+    },
+    "programs": [],
+    "note": "Tablero público verificado el 13/11/2026: 11 ofertas, 11 en España. No prueba que haya prácticas abiertas hoy."
+  },
+  {
+    "id": "multiverse-computing",
+    "name": "Multiverse Computing",
+    "sector": "Applied AI / quantum software",
+    "careerUrl": "https://multiversecomputing.teamtailor.com/jobs",
+    "locations": "España: Barcelona, San Sebastian, Zaragoza",
+    "origin": "R-ES-2026-11-13",
+    "boards": [
+      {
+        "ats": "teamtailor",
+        "board": "multiversecomputing"
+      }
+    ],
+    "boardStats": {
+      "total": 9,
+      "es": 7,
+      "vlc": 0,
+      "observedAt": "2026-11-13"
+    },
+    "programs": [],
+    "note": "Tablero público verificado el 13/11/2026: 9 ofertas, 7 en España. No prueba que haya prácticas abiertas hoy."
+  },
+  {
+    "id": "seedtag",
+    "name": "Seedtag",
+    "sector": "Applied AI / contextual advertising",
+    "careerUrl": "https://seedtag.teamtailor.com/jobs",
+    "locations": "España: Madrid, Barcelona",
+    "origin": "R-ES-2026-11-13",
+    "boards": [
+      {
+        "ats": "teamtailor",
+        "board": "seedtag"
+      }
+    ],
+    "boardStats": {
+      "total": 18,
+      "es": 10,
+      "vlc": 0,
+      "observedAt": "2026-11-13"
+    },
+    "programs": [],
+    "note": "Tablero público verificado el 13/11/2026: 18 ofertas, 10 en España. No prueba que haya prácticas abiertas hoy."
+  },
+  {
+    "id": "lighthouse",
+    "name": "Lighthouse",
+    "sector": "Applied AI / hospitality data",
+    "careerUrl": "https://job-boards.greenhouse.io/lighthouse",
+    "locations": "España: Barcelona, Madrid",
+    "origin": "R-ES-2026-11-13",
+    "boards": [
+      {
+        "ats": "greenhouse",
+        "board": "lighthouse"
+      }
+    ],
+    "boardStats": {
+      "total": 34,
+      "es": 11,
+      "vlc": 0,
+      "observedAt": "2026-11-13"
+    },
+    "programs": [],
+    "note": "Tablero público verificado el 13/11/2026: 34 ofertas, 11 en España. No prueba que haya prácticas abiertas hoy."
+  },
+  {
+    "id": "kraken-tech",
+    "name": "Kraken Technologies",
+    "sector": "Energy software / automation",
+    "careerUrl": "https://jobs.ashbyhq.com/krakentech",
+    "locations": "España",
+    "origin": "R-ES-2026-11-13",
+    "boards": [
+      {
+        "ats": "ashby",
+        "board": "krakentech"
+      }
+    ],
+    "boardStats": {
+      "total": 76,
+      "es": 2,
+      "vlc": 0,
+      "observedAt": "2026-11-13"
+    },
+    "programs": [],
+    "note": "Tablero público verificado el 13/11/2026: 76 ofertas, 2 en España. No prueba que haya prácticas abiertas hoy."
+  },
+  {
+    "id": "jobandtalent",
+    "name": "Jobandtalent",
+    "sector": "HR tech / staffing marketplace",
+    "careerUrl": "https://jobs.lever.co/jobandtalent",
+    "locations": "España: Madrid, Barcelona, Valencia (con ofertas en la Comunitat Valenciana)",
+    "origin": "R-ES-2026-11-13",
+    "boards": [
+      {
+        "ats": "lever",
+        "board": "jobandtalent"
+      }
+    ],
+    "boardStats": {
+      "total": 35,
+      "es": 14,
+      "vlc": 1,
+      "observedAt": "2026-11-13"
+    },
+    "programs": [],
+    "note": "Tablero público verificado el 13/11/2026: 35 ofertas, 14 en España, 1 en la Comunitat Valenciana. No prueba que haya prácticas abiertas hoy."
+  },
+  {
+    "id": "cabify",
+    "name": "Cabify",
+    "sector": "Mobility technology",
+    "careerUrl": "https://job-boards.greenhouse.io/cabify",
+    "locations": "España: Madrid",
+    "origin": "R-ES-2026-11-13",
+    "boards": [
+      {
+        "ats": "greenhouse",
+        "board": "cabify"
+      }
+    ],
+    "boardStats": {
+      "total": 50,
+      "es": 20,
+      "vlc": 0,
+      "observedAt": "2026-11-13"
+    },
+    "programs": [],
+    "note": "Tablero público verificado el 13/11/2026: 50 ofertas, 20 en España. No prueba que haya prácticas abiertas hoy."
+  },
+  {
+    "id": "wallapop",
+    "name": "Wallapop",
+    "sector": "Marketplace technology",
+    "careerUrl": "https://job-boards.greenhouse.io/wallapop",
+    "locations": "España: Barcelona",
+    "origin": "R-ES-2026-11-13",
+    "boards": [
+      {
+        "ats": "greenhouse",
+        "board": "wallapop"
+      }
+    ],
+    "boardStats": {
+      "total": 4,
+      "es": 4,
+      "vlc": 0,
+      "observedAt": "2026-11-13"
+    },
+    "programs": [],
+    "note": "Tablero público verificado el 13/11/2026: 4 ofertas, 4 en España. No prueba que haya prácticas abiertas hoy."
+  },
+  {
+    "id": "paack",
+    "name": "Paack",
+    "sector": "Logistics technology",
+    "careerUrl": "https://paack.teamtailor.com/jobs",
+    "locations": "España",
+    "origin": "R-ES-2026-11-13",
+    "boards": [
+      {
+        "ats": "teamtailor",
+        "board": "paack"
+      }
+    ],
+    "boardStats": {
+      "total": 6,
+      "es": 5,
+      "vlc": 0,
+      "observedAt": "2026-11-13"
+    },
+    "programs": [],
+    "note": "Tablero público verificado el 13/11/2026: 6 ofertas, 5 en España. No prueba que haya prácticas abiertas hoy."
+  },
+  {
+    "id": "civitatis",
+    "name": "Civitatis",
+    "sector": "Travel technology",
+    "careerUrl": "https://civitatis.teamtailor.com/jobs",
+    "locations": "España: Madrid",
+    "origin": "R-ES-2026-11-13",
+    "boards": [
+      {
+        "ats": "teamtailor",
+        "board": "civitatis"
+      }
+    ],
+    "boardStats": {
+      "total": 13,
+      "es": 12,
+      "vlc": 0,
+      "observedAt": "2026-11-13"
+    },
+    "programs": [],
+    "note": "Tablero público verificado el 13/11/2026: 13 ofertas, 12 en España. No prueba que haya prácticas abiertas hoy."
+  },
+  {
+    "id": "docplanner",
+    "name": "Docplanner (Doctoralia)",
+    "sector": "Health technology",
+    "careerUrl": "https://jobs.ashbyhq.com/docplanner",
+    "locations": "España: Barcelona, Madrid",
+    "origin": "R-ES-2026-11-13",
+    "boards": [
+      {
+        "ats": "ashby",
+        "board": "docplanner"
+      }
+    ],
+    "boardStats": {
+      "total": 42,
+      "es": 21,
+      "vlc": 0,
+      "observedAt": "2026-11-13"
+    },
+    "programs": [],
+    "note": "Tablero público verificado el 13/11/2026: 42 ofertas, 21 en España. No prueba que haya prácticas abiertas hoy."
+  },
+  {
+    "id": "preply",
+    "name": "Preply",
+    "sector": "Education technology",
+    "careerUrl": "https://jobs.ashbyhq.com/preply",
+    "locations": "España: Barcelona",
+    "origin": "R-ES-2026-11-13",
+    "boards": [
+      {
+        "ats": "ashby",
+        "board": "preply"
+      }
+    ],
+    "boardStats": {
+      "total": 121,
+      "es": 54,
+      "vlc": 0,
+      "observedAt": "2026-11-13"
+    },
+    "programs": [],
+    "note": "Tablero público verificado el 13/11/2026: 121 ofertas, 54 en España. No prueba que haya prácticas abiertas hoy."
+  }
+]

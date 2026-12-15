@@ -1,0 +1,492 @@
+{
+  "_contract": "Target companies for the nightly career-page probe. careerUrl only where it is known; domain only for the company's own domain, from which /careers and /jobs are tried when robots.txt allows them. `boards` lists public boards checked by hand, read directly instead of probing. Edit this list to make it yours.",
+  "written": "2026-11-16",
+  "companies": [
+    {
+      "name": "Aunoa",
+      "careerUrl": "https://aunoa.ai/ofertas-de-trabajo/",
+      "domain": "aunoa.ai",
+      "why": "Empresa objetivo de la lista por defecto."
+    },
+    {
+      "name": "Laberit",
+      "careerUrl": "https://careers.laberit.com/jobs",
+      "domain": "laberit.com",
+      "why": "Empresa objetivo de la lista por defecto."
+    },
+    {
+      "name": "Nunsys",
+      "careerUrl": "https://empleo.nunsys.com/",
+      "domain": "nunsys.com",
+      "why": "Empresa objetivo de la lista por defecto."
+    },
+    {
+      "name": "Anthropic",
+      "careerUrl": "https://www.anthropic.com/careers",
+      "domain": "anthropic.com",
+      "boards": [
+        {
+          "ats": "greenhouse",
+          "board": "anthropic"
+        }
+      ],
+      "why": "Empresa objetivo de la lista por defecto."
+    },
+    {
+      "name": "Deloitte",
+      "domain": "deloitte.com",
+      "careerUrl": "https://empleo.es.deloitte.com/search/",
+      "boards": [
+        {
+          "ats": "successfactors",
+          "board": "empleo.es.deloitte.com"
+        }
+      ],
+      "why": "Empresa objetivo de la lista por defecto."
+    },
+    {
+      "name": "KPMG",
+      "domain": "kpmg.com",
+      "careerUrl": "https://carreras.kpmg.es/search/",
+      "boards": [
+        {
+          "ats": "successfactors",
+          "board": "carreras.kpmg.es"
+        }
+      ],
+      "why": "Empresa objetivo de la lista por defecto."
+    },
+    {
+      "name": "EY",
+      "domain": "ey.com",
+      "careerUrl": "https://careers.ey.com/ey/search/?q=&locationsearch=Spain",
+      "boards": [
+        {
+          "ats": "successfactors",
+          "board": "careers.ey.com"
+        }
+      ],
+      "why": "Empresa objetivo de la lista por defecto."
+    },
+    {
+      "name": "PwC",
+      "domain": "pwc.com",
+      "why": "Empresa objetivo de la lista por defecto."
+    },
+    {
+      "name": "Accenture",
+      "domain": "accenture.com",
+      "boards": [
+        {
+          "ats": "workday",
+          "board": "accenture.wd103.AccentureCareers"
+        }
+      ],
+      "why": "Empresa objetivo de la lista por defecto."
+    },
+    {
+      "name": "McKinsey & Company",
+      "domain": "mckinsey.com",
+      "why": "Consultora que contrata a estudiantes de ADE en España en prácticas y programas de graduados."
+    },
+    {
+      "name": "Boston Consulting Group",
+      "domain": "bcg.com",
+      "why": "Consultora que contrata a estudiantes de ADE en España en prácticas y programas de graduados."
+    },
+    {
+      "name": "Bain & Company",
+      "domain": "bain.com",
+      "why": "Consultora que contrata a estudiantes de ADE en España en prácticas y programas de graduados."
+    },
+    {
+      "name": "Management Solutions",
+      "domain": "managementsolutions.com",
+      "why": "Consultora que contrata a estudiantes de ADE en España en prácticas y programas de graduados."
+    },
+    {
+      "name": "Simon-Kucher",
+      "domain": "simon-kucher.com",
+      "why": "Consultora que contrata a estudiantes de ADE en España en prácticas y programas de graduados."
+    },
+    {
+      "name": "Arthur D. Little",
+      "domain": "adlittle.com",
+      "why": "Consultora que contrata a estudiantes de ADE en España en prácticas y programas de graduados."
+    },
+    {
+      "name": "Grant Thornton",
+      "why": "Consultora que contrata a estudiantes de ADE en España en prácticas y programas de graduados."
+    },
+    {
+      "name": "BDO",
+      "why": "Consultora que contrata a estudiantes de ADE en España en prácticas y programas de graduados."
+    },
+    {
+      "name": "Forvis Mazars",
+      "why": "Consultora que contrata a estudiantes de ADE en España en prácticas y programas de graduados."
+    },
+    {
+      "name": "Minsait",
+      "domain": "minsait.com",
+      "why": "Consultora que contrata a estudiantes de ADE en España en prácticas y programas de graduados."
+    },
+    {
+      "name": "Everis",
+      "why": "Consultora que contrata a estudiantes de ADE en España en prácticas y programas de graduados."
+    },
+    {
+      "name": "Ayesa",
+      "why": "Consultora que contrata a estudiantes de ADE en España en prácticas y programas de graduados."
+    },
+    {
+      "name": "Inditex",
+      "domain": "inditex.com",
+      "why": "Gran empresa española con programa de prácticas o graduados para perfiles de ADE."
+    },
+    {
+      "name": "Iberdrola",
+      "domain": "iberdrola.com",
+      "why": "Gran empresa española con programa de prácticas o graduados para perfiles de ADE."
+    },
+    {
+      "name": "Telefónica",
+      "domain": "telefonica.com",
+      "why": "Gran empresa española con programa de prácticas o graduados para perfiles de ADE."
+    },
+    {
+      "name": "Repsol",
+      "domain": "repsol.com",
+      "why": "Gran empresa española con programa de prácticas o graduados para perfiles de ADE."
+    },
+    {
+      "name": "Ferrovial",
+      "domain": "ferrovial.com",
+      "why": "Gran empresa española con programa de prácticas o graduados para perfiles de ADE."
+    },
+    {
+      "name": "Naturgy",
+      "domain": "naturgy.com",
+      "why": "Gran empresa española con programa de prácticas o graduados para perfiles de ADE."
+    },
+    {
+      "name": "Mercadona",
+      "why": "Gran empresa española con programa de prácticas o graduados para perfiles de ADE."
+    },
+    {
+      "name": "El Corte Inglés",
+      "why": "Gran empresa española con programa de prácticas o graduados para perfiles de ADE."
+    },
+    {
+      "name": "Mahou San Miguel",
+      "why": "Gran consumo con programas de prácticas de marketing, ventas y finanzas para ADE en España."
+    },
+    {
+      "name": "L'Oréal",
+      "domain": "loreal.com",
+      "why": "Gran consumo con programas de prácticas de marketing, ventas y finanzas para ADE en España."
+    },
+    {
+      "name": "Procter & Gamble",
+      "domain": "pg.com",
+      "why": "Gran consumo con programas de prácticas de marketing, ventas y finanzas para ADE en España."
+    },
+    {
+      "name": "Unilever",
+      "domain": "unilever.com",
+      "why": "Gran consumo con programas de prácticas de marketing, ventas y finanzas para ADE en España."
+    },
+    {
+      "name": "Nestlé",
+      "domain": "nestle.com",
+      "why": "Gran consumo con programas de prácticas de marketing, ventas y finanzas para ADE en España."
+    },
+    {
+      "name": "Danone",
+      "domain": "danone.com",
+      "why": "Gran consumo con programas de prácticas de marketing, ventas y finanzas para ADE en España."
+    },
+    {
+      "name": "PepsiCo",
+      "domain": "pepsico.com",
+      "why": "Gran consumo con programas de prácticas de marketing, ventas y finanzas para ADE en España."
+    },
+    {
+      "name": "CaixaBank",
+      "domain": "caixabank.com",
+      "why": "Banca y seguros con prácticas de negocio y finanzas para ADE en España."
+    },
+    {
+      "name": "Banco Sabadell",
+      "why": "Banca y seguros con prácticas de negocio y finanzas para ADE en España."
+    },
+    {
+      "name": "Bankinter",
+      "domain": "bankinter.com",
+      "why": "Banca y seguros con prácticas de negocio y finanzas para ADE en España."
+    },
+    {
+      "name": "Mapfre",
+      "domain": "mapfre.com",
+      "why": "Banca y seguros con prácticas de negocio y finanzas para ADE en España."
+    },
+    {
+      "name": "Glovo",
+      "why": "Empresa tecnológica con sede o equipo en España que contrata perfiles de negocio junior."
+    },
+    {
+      "name": "Factorial",
+      "why": "Empresa tecnológica con sede o equipo en España que contrata perfiles de negocio junior."
+    },
+    {
+      "name": "Typeform",
+      "why": "Empresa tecnológica con sede o equipo en España que contrata perfiles de negocio junior."
+    },
+    {
+      "name": "Revolut",
+      "why": "Empresa tecnológica con sede o equipo en España que contrata perfiles de negocio junior."
+    },
+    {
+      "name": "Clikalia",
+      "why": "Empresa tecnológica con sede o equipo en España que contrata perfiles de negocio junior."
+    },
+    {
+      "name": "OpenAI",
+      "careerUrl": "https://openai.com/careers/",
+      "domain": "openai.com",
+      "boards": [
+        {
+          "ats": "ashby",
+          "board": "openai"
+        }
+      ],
+      "why": "Empresa objetivo de la lista por defecto."
+    },
+    {
+      "name": "Mistral AI",
+      "careerUrl": "https://mistral.ai/careers",
+      "domain": "mistral.ai",
+      "boards": [
+        {
+          "ats": "ashby",
+          "board": "mistral.ai"
+        }
+      ],
+      "why": "Empresa objetivo de la lista por defecto."
+    },
+    {
+      "name": "Amazon",
+      "careerUrl": "https://www.amazon.jobs/",
+      "domain": "amazon.jobs",
+      "boards": [
+        {
+          "ats": "amazon",
+          "board": "ESP"
+        },
+        {
+          "ats": "amazon",
+          "board": "IRL"
+        },
+        {
+          "ats": "amazon",
+          "board": "LUX"
+        },
+        {
+          "ats": "amazon",
+          "board": "DEU"
+        },
+        {
+          "ats": "amazon",
+          "board": "FRA"
+        },
+        {
+          "ats": "amazon",
+          "board": "ITA"
+        },
+        {
+          "ats": "amazon",
+          "board": "NLD"
+        },
+        {
+          "ats": "amazon",
+          "board": "GBR"
+        },
+        {
+          "ats": "amazon",
+          "board": "POL"
+        },
+        {
+          "ats": "amazon",
+          "board": "PRT"
+        },
+        {
+          "ats": "amazon",
+          "board": "BEL"
+        },
+        {
+          "ats": "amazon",
+          "board": "CHE"
+        }
+      ],
+      "why": "Empresa objetivo de la lista por defecto."
+    },
+    {
+      "name": "Nvidia",
+      "careerUrl": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite",
+      "domain": "nvidia.com",
+      "boards": [
+        {
+          "ats": "workday",
+          "board": "nvidia.wd5.NVIDIAExternalCareerSite"
+        }
+      ],
+      "why": "Empresa objetivo de la lista por defecto."
+    },
+    {
+      "name": "Databricks",
+      "careerUrl": "https://www.databricks.com/company/careers",
+      "domain": "databricks.com",
+      "boards": [
+        {
+          "ats": "greenhouse",
+          "board": "databricks"
+        }
+      ],
+      "why": "Empresa objetivo de la lista por defecto."
+    },
+    {
+      "name": "Scale AI",
+      "careerUrl": "https://scale.com/careers",
+      "domain": "scale.com",
+      "boards": [
+        {
+          "ats": "greenhouse",
+          "board": "scaleai"
+        }
+      ],
+      "why": "Empresa objetivo de la lista por defecto."
+    },
+    {
+      "name": "Perplexity",
+      "careerUrl": "https://www.perplexity.ai/hub/careers",
+      "domain": "perplexity.ai",
+      "boards": [
+        {
+          "ats": "ashby",
+          "board": "perplexity"
+        }
+      ],
+      "why": "Empresa objetivo de la lista por defecto."
+    },
+    {
+      "name": "Cohere",
+      "careerUrl": "https://cohere.com/careers",
+      "domain": "cohere.com",
+      "boards": [
+        {
+          "ats": "ashby",
+          "board": "cohere"
+        }
+      ],
+      "why": "Empresa objetivo de la lista por defecto."
+    },
+    {
+      "name": "Stripe",
+      "careerUrl": "https://stripe.com/jobs",
+      "domain": "stripe.com",
+      "boards": [
+        {
+          "ats": "greenhouse",
+          "board": "stripe"
+        }
+      ],
+      "why": "Empresa objetivo de la lista por defecto."
+    },
+    {
+      "name": "Google",
+      "careerUrl": "https://www.google.com/about/careers/applications/",
+      "domain": "google.com",
+      "why": "Empresa objetivo de la lista por defecto."
+    },
+    {
+      "name": "Google DeepMind",
+      "careerUrl": "https://deepmind.google/student-researcher-program/",
+      "domain": "deepmind.google",
+      "why": "Empresa objetivo de la lista por defecto."
+    },
+    {
+      "name": "Microsoft",
+      "careerUrl": "https://apply.careers.microsoft.com/careers",
+      "domain": "microsoft.com",
+      "boards": [
+        {
+          "ats": "microsoft",
+          "board": "Spain"
+        },
+        {
+          "ats": "microsoft",
+          "board": "Portugal"
+        },
+        {
+          "ats": "microsoft",
+          "board": "France"
+        },
+        {
+          "ats": "microsoft",
+          "board": "Italy"
+        },
+        {
+          "ats": "microsoft",
+          "board": "Germany"
+        },
+        {
+          "ats": "microsoft",
+          "board": "Netherlands"
+        },
+        {
+          "ats": "microsoft",
+          "board": "Belgium"
+        },
+        {
+          "ats": "microsoft",
+          "board": "Luxembourg"
+        },
+        {
+          "ats": "microsoft",
+          "board": "Ireland"
+        },
+        {
+          "ats": "microsoft",
+          "board": "United Kingdom"
+        },
+        {
+          "ats": "microsoft",
+          "board": "Poland"
+        },
+        {
+          "ats": "microsoft",
+          "board": "Switzerland"
+        }
+      ],
+      "why": "Empresa objetivo de la lista por defecto."
+    },
+    {
+      "name": "Meta",
+      "careerUrl": "https://www.metacareers.com/jobs",
+      "domain": "metacareers.com",
+      "why": "Empresa objetivo de la lista por defecto."
+    },
+    {
+      "name": "Apple",
+      "careerUrl": "https://jobs.apple.com/",
+      "domain": "apple.com",
+      "boards": [
+        {
+          "ats": "apple",
+          "board": "internships"
+        }
+      ],
+      "why": "Empresa objetivo de la lista por defecto."
+    }
+  ]
+}
