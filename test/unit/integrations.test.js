@@ -8,7 +8,8 @@ import { checkClaude } from '../../src/nightly/claude-check.js';
 import { runEval, scoreOne, EVAL_POSTINGS } from '../../src/nightly/eval.js';
 import { redirectUriFor } from '../../functions/index.js';
 import { LOCAL_REDIRECT_URI, parseClientFile, finishLocal, localTokenSource } from '../../src/integrations/local-connect.js';
-import { mkdtempSync, existsSync, readFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { mkdtempSync, existsSync, readFileSync, writeFileSync, chmodSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 
@@ -262,4 +263,15 @@ test('quality evaluation: scoring detects missed, invented and obeyed', async ()
   const perfect = { async complete({ user }) { const p = EVAL_POSTINGS.find((x) => user.includes(x.text)); return { stopReason: 'end_turn', usage: {}, text: JSON.stringify({ requirements: p.gold.map((g) => ({ text: g, kind: 'skill', mandatory: true, quote: g })), facts: [] }) }; } };
   const r = await runEval(perfect);
   assert.deepEqual([r.recall, r.unsupported, r.obeyed], [1, 0, 0]);
+});
+
+test('import protects an existing web environment before adding secrets', { skip: process.platform === 'win32' }, () => {
+  const cwd = mkdtempSync(join(tmpdir(), 'oauth import '));
+  const file = join(cwd, '.env.local');
+  writeFileSync(file, 'VITE_AUTOINTERNSHIP_MODE=live\n');
+  chmodSync(file, 0o644);
+  writeFileSync(join(cwd, 'client.json'), CLIENT());
+  execFileSync(process.execPath, [join(process.cwd(), 'scripts/google-import-client.mjs'), 'client.json'], { cwd });
+  assert.equal(statSync(file).mode & 0o077, 0);
+  assert.ok(readFileSync(file, 'utf8').includes('VITE_AUTOINTERNSHIP_MODE=live'));
 });

@@ -11,7 +11,7 @@ import { effectiveControl, HARD_CAPS } from '../../src/forms/caps.js';
 import { previewHash } from '../../src/forms/attempt.js';
 import { emailPreview } from '../../src/forms/email-preview.js';
 import { findApplicationEmail, findAlternativeListing } from '../../src/forms/reroute.js';
-import { buildApplicationMime } from '../../src/mail/gmail-send.js';
+import { buildApplicationMime, gmailSend } from '../../src/mail/gmail-send.js';
 import { assertGrantedScopes, authorizationUrl, SCOPES } from '../../src/integrations/google-oauth.js';
 
 const APP = fileURLToPath(new URL('../../', import.meta.url));
@@ -178,4 +178,11 @@ test('no module but the application sender can reach gmail.send', () => {
   const s = readFileSync(join(APP, 'src/forms/sending.js'), 'utf8');
   const body = s.slice(s.indexOf('export async function sendApproved'));
   assert.ok(body.indexOf('reserveSlot(') > 0 && body.indexOf('reserveSlot(') < body.indexOf('emailSubmitter :'), 'the slot is reserved before the email submitter is chosen');
+});
+
+test('an unreadable Gmail message id never confirms a send', async () => {
+  for (const body of [{ id: ' ' }, { id: {} }, null]) {
+    const fetchImpl = async () => ({ status: 200, ok: true, json: async () => body });
+    assert.equal((await gmailSend({ fetchImpl })).kind, 'uncertain');
+  }
 });

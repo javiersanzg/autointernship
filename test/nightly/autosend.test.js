@@ -4,10 +4,10 @@
 // channel against a fake Gmail API, and the daily digest.
 import { test, before, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, writeFileSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
-import { sendApproved, reserveSlot, madridDay, companyKey } from '../../src/forms/sending.js';
+import { createCvResolver, sendApproved, reserveSlot, madridDay, companyKey } from '../../src/forms/sending.js';
 import { AttemptRegistry, previewHash } from '../../src/forms/attempt.js';
 import { idOf } from '../../src/nightly/store.js';
 import { adminDb, clearDb, profile, U1, DESCR } from './helpers.js';
@@ -629,4 +629,33 @@ test('an assisted send recorded while the automatic reservation is held survives
     [0, 0, 'SUBMITTED', 'assisted', 'manual', false]);
   assert.equal((await att(key)).sendBlockedBy, 'SENT_BY_HAND');
   assert.equal((await db.collection('nightlyControl').doc('sending').get()).data().pilotCount, 0);
+});
+
+for (const collection of ['approvedProfiles', 'cvs']) {
+  test(`withdrawal in ${collection} during form loading stops the click`, async () => {
+    await seedPerson(); await control();
+    const [key] = await awaiting();
+    await mark(key);
+    const portal = fakePortal();
+    const out = await send(async (args) => {
+      await db.collection(collection).doc(collection === 'cvs' ? args.attempt.cvId : U1).update({ approved: false });
+      return portal.submitter(args);
+    });
+    assert.deepEqual(portal.sent, []);
+    assert.equal(out.stopped, 1);
+    assert.equal(await sub(key), undefined);
+  });
+}
+
+test('two pending uploads with the same filename keep their own CV bytes', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'cv-'));
+  const resolve = createCvResolver(db, { ownerUid: U1, dir });
+  for (const id of ['one', 'two']) {
+    await db.collection('cvFiles').doc(id).set({ ownerUid: U1, dataBase64: Buffer.from(id).toString('base64') });
+  }
+  const first = await resolve('cvFiles/one/CV.pdf');
+  const second = await resolve('cvFiles/two/CV.pdf');
+  assert.equal(readFileSync(first, 'utf8'), 'one');
+  assert.equal(readFileSync(second, 'utf8'), 'two');
+  await assert.rejects(resolve('cvFiles/one/../CV.pdf'));
 });

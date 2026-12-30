@@ -102,6 +102,8 @@ test('the send token source gives a token only when the stored grant includes gm
   const fetchRo = async () => res(200, { access_token: 'AT', scope: SCOPES.gmail });
   const fetchSend = async () => res(200, { access_token: 'AT2', scope: `${SCOPES.gmail} ${SEND}` });
   await assert.rejects(createTokenSource({ db, fetchImpl: fetchRo, clientId: 'c', clientSecret: 's', encryptionKey: cfg.encryptionKey })(U1, 'gmailSend'), (e) => e.code === 'SCOPE_NOT_GRANTED');
+  await assert.rejects(createTokenSource({ db, fetchImpl: fetchSend, clientId: 'c', clientSecret: 's', encryptionKey: cfg.encryptionKey })(U1, 'gmailSend'), (e) => e.code === 'SCOPE_NOT_GRANTED');
+  await db.collection(TOKENS).doc(U1 + '_gmail').update({ scope: SCOPES.gmail + ' ' + SEND });
   assert.equal(await createTokenSource({ db, fetchImpl: fetchSend, clientId: 'c', clientSecret: 's', encryptionKey: cfg.encryptionKey })(U1, 'gmailSend'), 'AT2');
   // the reader never accepts a token that can send (the downscoped one is in the next
   // test)
