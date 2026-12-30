@@ -97,6 +97,7 @@ export function accessFor(service, t, storedScope) {
     assertGrantedScopes('gmailTidy', storedScope);
     return t.access_token;
   }
+  if (service === 'gmailSend' && !String(storedScope || '').split(/\s+/).includes(SEND_SCOPE)) throw new OAuthError('SCOPE_NOT_GRANTED');
   assertGrantedScopes(service, t.scope || storedScope);
   return t.access_token;
 }

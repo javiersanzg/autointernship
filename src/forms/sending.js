@@ -279,9 +279,17 @@ export async function sendApproved(db, { ownerUid, submitter, emailSubmitter = n
     const beforeClick = async () => {
       const c = (await db.collection(CONTROL.collection).doc(CONTROL.doc).get()).data();
       if (!c || c.ownerUid !== ownerUid || c.paused || c.state === 'OFF') return 'PAUSED';
-      return stillSendable((ref) => ref.get(), db, { ownerUid, attempt, hash, ctl: controlOf(c) });
+      const [reason, currentProfile, currentCv] = await Promise.all([
+        stillSendable((ref) => ref.get(), db, { ownerUid, attempt, hash, ctl: controlOf(c) }),
+        profDoc.ref.get(), cvDoc?.ref.get(),
+      ]);
+      if (reason) return reason;
+      if (!currentProfile.updateTime?.isEqual(profDoc.updateTime)) return 'PROFILE_CHANGED';
+      if (!files.cv || !currentCv?.updateTime?.isEqual(cvDoc.updateTime)) return 'CV_CHANGED';
+      return null;
     };
-    const cv = attempt.cvId ? (await db.collection('cvs').doc(attempt.cvId).get()).data() : null;
+    const cvDoc = attempt.cvId ? await db.collection('cvs').doc(attempt.cvId).get() : null;
+    const cv = cvDoc?.data();
     const files = cv?.approved === true && cv.ownerUid === ownerUid && cv.fileRef ? { cv: cvFileRef(cv) } : {};
     let res;
     // the press is written as it happens, so a second run measures its host gap from it (review 2, minor 2)
@@ -323,13 +331,14 @@ export function createCvResolver(db, { ownerUid, dir }) {
   return async (ref) => {
     const m = /^cvFiles\/([^/]+)\/(.+)$/.exec(String(ref || ''));
     if (!m) return ref;
-    const { mkdirSync, writeFileSync } = await import('node:fs');
+    if (/[\\/:]/.test(m[2]) || ['.', '..'].includes(m[2])) throw new Error('invalid CV filename');
+    const { mkdirSync, mkdtempSync, writeFileSync } = await import('node:fs');
     const { join } = await import('node:path');
     const d = (await db.collection('cvFiles').doc(m[1]).get()).data();
     if (!d || d.ownerUid !== ownerUid || !d.dataBase64) throw new Error('approved CV file not found');
-    mkdirSync(dir, { recursive: true });
-    const path = join(dir, m[2]);
-    writeFileSync(path, Buffer.from(d.dataBase64, 'base64'));
+    mkdirSync(dir, { recursive: true, mode: 0o700 });
+    const path = join(mkdtempSync(join(dir, 'cv-')), m[2]);
+    writeFileSync(path, Buffer.from(d.dataBase64, 'base64'), { mode: 0o600, flag: 'wx' });
     return path;
   };
 }

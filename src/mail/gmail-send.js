@@ -56,7 +56,7 @@ export async function gmailSend({ fetchImpl = fetch, accessToken, raw }) {
     return { kind: 'uncertain', message: `gmail send: ${String(e?.message || e).slice(0, 160)}` };
   }
   const j = await r.json().catch(() => ({}));
-  if (r.ok && j.id) return { kind: 'confirmed', reference: String(j.id), text: `Gmail accepted message ${j.id}` };
+  if (r.ok && typeof j?.id === 'string' && j.id.trim()) return { kind: 'confirmed', reference: String(j.id), text: `Gmail accepted message ${j.id}` };
   if (r.status >= 400 && r.status < 500) return { kind: 'failed', message: `gmail refused (${r.status})` };
   return { kind: 'uncertain', message: `gmail answered ${r.status} without a message id` };
 }

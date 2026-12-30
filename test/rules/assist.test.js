@@ -69,9 +69,9 @@ test('he answers only after an unread press, with SENT or NOT_SENT; he deletes o
   await denied(deleteDoc(req(a.db)), 'not while the window is open');
   await seedAs((db) => setDoc(req(db), { status: 'ABANDONED', answer: null }, { merge: true }));
   await updateDoc(req(a.db), { answer: 'SENT' }); // «Ya la envié» after a window closed without a press seen
-  await deleteDoc(req(a.db));
-  await ask(a.db);
-  await deleteDoc(req(a.db)); // cancelled before it opened
+  await denied(deleteDoc(req(a.db)));
+  await ask(a.db, 'kWait');
+  await deleteDoc(req(a.db, 'kWait'));
 });
 
 test('switching to assisted preserves a reserved send or an existing answer, and restarts an unanswered request', async () => {
@@ -118,4 +118,10 @@ test('a client cannot create both an automatic approval and an assisted request 
   batch.set(doc(db, 'approvals', key), { ...record, hash: 'h1' });
   batch.set(req(db, key), record);
   await denied(batch.commit());
+});
+
+test('a stale window cannot reverse a pending send report', async () => {
+  const { db } = ctxOf(env, A);
+  await seedAs((admin) => setDoc(req(admin), { ownerUid: A, status: 'PRESSED', answer: 'SENT' }));
+  await denied(updateDoc(req(db), { answer: 'NOT_SENT' }));
 });

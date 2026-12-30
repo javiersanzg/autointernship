@@ -514,8 +514,9 @@ service cloud.firestore {
         && resource.data.get('answer', null) == null && exists(approvalPath());
       // also after a window closed without a press it saw (ABANDONED), so «Ya la envié» is always possible.
       allow update: if signedIn() && resource.data.ownerUid == me() && resource.data.get('status', '') in ['PRESSED', 'ABANDONED']
-        && changed().hasOnly(['answer']) && d().answer in ['SENT', 'NOT_SENT'];
-      allow delete: if signedIn() && resource.data.ownerUid == me() && resource.data.get('status', 'REQUESTED') in ['REQUESTED', 'ABANDONED', 'FAILED'];
+        && resource.data.get('answer', null) == null && changed().hasOnly(['answer']) && d().answer in ['SENT', 'NOT_SENT'];
+      allow delete: if signedIn() && resource.data.ownerUid == me() && resource.data.get('answer', null) == null
+        && resource.data.get('status', 'REQUESTED') in ['REQUESTED', 'ABANDONED', 'FAILED'];
     }
     // One record per real submission, written by the local job's server side only; the owner reads his own.
     match /submissions/{key} {
